@@ -46,7 +46,7 @@ window.LAB_PAPERS_BUNDLE = {
     },
     {
       "id": "AAAI2026RelOpt",
-      "title": "Adaptive Fidelity Estimation for Quantum Programs with Graph-Guided Noise Awareness",
+      "title": "Relational Verification for Cost-Aware Quantum Program Optimization",
       "authors": "Ziming Zhao, Tingting Li*, Zhaoxuan Li, Jianwei Yin*",
       "year": 2026,
       "venue": "AAAI",
@@ -1680,6 +1680,28 @@ window.LAB_PAPERS_BUNDLE = {
       "abstract": "该工作在超导量子处理器上实验演示了量子持续学习，并系统展示了量子分类器在顺序任务训练中的灾难性遗忘现象。为缓解这一问题，作者引入弹性权重巩固策略，使模型在连续三项任务训练后仍能保留先前知识，并取得超过 92.3% 的平均准确率。研究结果表明，量子学习系统可以通过合适机制获得面向连续任务的适应能力，为量子机器学习的长期部署提供了可行路径。"
     },
     {
+      "id": "NSDI2027ETP",
+      "title": "ETP: An Entanglement Transport Protocol for Deadline- and Reliability-Aware Quantum Networks",
+      "authors": "Ziming Zhao, Junyu Chen, Yu Peng, Fanqi Kong, Yuhan Chen, Xiaofei Yue, Zhaoxuan Li, Jiongchi Yu, Tingting Li, Jianwei Yin",
+      "year": 2027,
+      "venue": "NSDI",
+      "ccf": "A",
+      "core": "A*",
+      "thcpl": "A",
+      "type": "conference",
+      "accepted": true,
+      "ncsCategory": "NONE",
+      "sciZone": "NONE",
+      "fields": [
+        "计算机网络"
+      ],
+      "researchDirections": [
+        "量子网络"
+      ],
+      "link": "",
+      "abstract": "本文提出了一种面向量子网络的纠缠传输协议 ETP，旨在为应用提供统一的端到端纠缠服务抽象，使应用能够根据纠缠对数量、保真度、时延和可靠性等需求声明服务契约，而无需关心底层网络的具体实现。ETP 通过准入控制、多路径纠缠生成、时限感知调度、自适应纠缠纯化与重试等机制，实现对纠缠资源的高效管理与分配。与此同时，本文提出纠缠有效吞吐量（Entanglement Goodput）指标，仅统计满足保真度要求且在截止时间内成功交付的纠缠对，并兼顾不同业务流之间的公平性。实验结果表明，ETP 能够提升有效纠缠吞吐量、降低时限违约率，并在网络竞争与动态变化环境下保持较好的公平性。"
+    },
+    {
       "id": "QCNC2025QuFM",
       "title": "QuFM: Towards Efficient Quantum Link Fidelity Measurements in Quantum Networks",
       "authors": "Ziming Zhao, Tingting Li*, Zhaoxuan Li",
@@ -2613,6 +2635,29 @@ window.LAB_PAPERS_BUNDLE = {
       ],
       "link": "https://doi.org/10.1109/TSE.2023.3317209",
       "abstract": "针对智能合约字节码级漏洞分析中存在的分析需求强、人工规则制定困难以及现有人工智能方法检测结果难以直接利用等问题，本文提出了面向 EVM 字节码的智能合约漏洞检测方法 VulHunter。该方法利用多示例学习机制缓解细粒度执行路径标签缺失条件下模型训练困难的问题，并结合符号执行对检测结果进行可达性验证，从而自动消除部分误报。实验结果表明，VulHunter 能够以更高的准确性、更高的效率和更强的鲁棒性完成合约漏洞检测，达到 90.04% 的准确率，在 121KB 合约上的平均分析时间为 4.4 秒，分析失败率为 0%，并实现了从漏洞检测、漏洞代码定位到结果验证的全流程自动化执行。"
+    },
+    {
+      "id": "USENIXSecurity2027QCross",
+      "title": "Exploiting Cross-Layer Mismatches to Bypass Gate-Level Defenses in Quantum Control",
+      "authors": "Ziming Zhao, Zhaoxuan Li, Junyu Chen, Fanqi Kong, Yu Peng, Jiongchi Yu, Xiaofei Yue, Tingting Li, Jianwei Yin",
+      "year": 2026,
+      "venue": "USENIX Security",
+      "ccf": "A",
+      "core": "A*",
+      "thcpl": "A",
+      "type": "conference",
+      "accepted": true,
+      "ncsCategory": "NONE",
+      "sciZone": "NONE",
+      "fields": [
+        "网络与信息安全"
+      ],
+      "researchDirections": [
+        "量子计算",
+        "量子安全"
+      ],
+      "link": "",
+      "abstract": "本文提出了一种新型跨层串扰攻击（Cross-layer Crosstalk Attacks），揭示了量子云平台中仅依赖门级电路特征进行安全检测的局限性。攻击者可以提交满足门类型、门数量、交互图及调度结构等防御约束的合法电路，但通过影响编译与脉冲合成过程，使最终执行产生显著增强的量子串扰，从而干扰指定受害量子比特。本文进一步评估了多种现有缓解策略，发现仅依赖门级检测和调度机制难以有效限制脉冲级干扰，而防御需要进一步考虑脉冲重叠与控制通道活动。最后，本文强调跨层一致性（Cross-layer Consistency）是构建可靠量子计算安全防护体系的重要基础。"
     },
     {
       "id": "WISA2021Online",
