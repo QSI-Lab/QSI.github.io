@@ -273,6 +273,30 @@ window.LAB_PAPERS_BUNDLE = {
       "abstract": "传统模糊测试虽然有效，但依赖自动化启发式方法，难以发现深层或复杂漏洞，因此需要将人类专家引入模糊测试流程。文章据此提出了一个 Human-in-the-Loop 模糊测试研究路线图，重点关注人类监控、人类引导，以及人类与大语言模型协作，以构建下一代交互式、智能化的模糊测试体系。"
     },
     {
+      "id": "ARXIV2026KVSurvey",
+      "title": "Compute, Communication, and Cache: A Survey of Networked KV Cache Management for LLM Inference",
+      "authors": "Xiaofei Yue, Fangming Zhao, Fulun Ye, Zhipeng Liu, Bozheng Hong, Ruijie Zhao, Zhifeng Bao, Zhaoxuan Li, ZimingZhao*",
+      "year": 2026,
+      "venue": "arxiv",
+      "ccf": "N",
+      "core": "N",
+      "thcpl": "N",
+      "type": "conference",
+      "accepted": false,
+      "ncsCategory": "NONE",
+      "sciZone": "NONE",
+      "fields": [
+        "人工智能"
+      ],
+      "researchDirections": [
+        "大模型",
+        "推理加速",
+        "KV管理"
+      ],
+      "link": "",
+      "abstract": "本文系统综述了2019年至2026年网络化大语言模型（LLM）KV Cache管理技术的发展，介绍了KV Cache在跨加速器、服务器、边缘节点及不同模型间传输与共享所面临的挑战。文章提出重计算强度（Recomputation Intensity）这一统一度量指标，将KV Cache的数据传输开销与重新计算所需的FLOPs联系起来，分析计算、通信与缓存（3C）之间的权衡关系。围绕编码、缓存、传输、编排和共享五个核心操作，系统梳理了从单节点到无线边缘场景的代表性研究，并通过随机几何模型与3GPP参数化下行链路分析验证相关结论。最后，文章总结了KV Cache网络化管理面临的关键挑战，包括率失真优化、拥塞感知传输、跨模型互操作性、安全性及能耗优化等。"
+    },
+    {
       "id": "ARXIV2026LEVERAGINGLLM",
       "title": "Leveraging LLM Agents for Automated Video Game Testing",
       "authors": "Chengjia Wang, Lanling Tang, Ming Yuan, Jiongchi Yu*, Xiaofei Xie, Jiajun Bu",
@@ -2914,6 +2938,7 @@ window.LAB_PAPERS_BUNDLE = {
     "AI for Science",
     "AI安全",
     "IoT安全",
+    "KV管理",
     "世界模型",
     "云计算与云服务器",
     "代码修复",
@@ -2942,6 +2967,7 @@ window.LAB_PAPERS_BUNDLE = {
     "实证研究",
     "强化学习",
     "推理与调度",
+    "推理加速",
     "文生图",
     "智能合约安全",
     "服务器无感知计算",
