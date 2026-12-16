@@ -2640,7 +2640,7 @@ window.LAB_PAPERS_BUNDLE = {
       "id": "USENIXSecurity2027QCross",
       "title": "Exploiting Cross-Layer Mismatches to Bypass Gate-Level Defenses in Quantum Control",
       "authors": "Ziming Zhao, Zhaoxuan Li, Junyu Chen, Fanqi Kong, Yu Peng, Jiongchi Yu, Xiaofei Yue, Tingting Li, Jianwei Yin",
-      "year": 2026,
+      "year": 2027,
       "venue": "USENIX Security",
       "ccf": "A",
       "core": "A*",
