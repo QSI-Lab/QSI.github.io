@@ -1,0 +1,23 @@
+{
+  "id": "ARXIV2026HSBenchmark",
+  "title": "Benchmarking Hybrid Signatures: Resource Costs, Security Applicability, and Deployment Trade-offs",
+  "authors": "Mengqi Feng, Runze Zhao, Fanqi Kong, Zhaoxuan Li, Ziming Zhao*",
+  "year": 2026,
+  "venue": "arxiv",
+  "ccf": "N",
+  "core": "N",
+  "thcpl": "N",
+  "type": "conference",
+  "accepted": false,
+  "ncsCategory": "NONE",
+  "sciZone": "NONE",
+  "fields": [
+    "网络安全"
+  ],
+  "researchDirections": [
+    "后量子密码",
+    "混合签名"
+  ],
+  "link": "https://arxiv.org/html/2612.21855",
+  "abstract": "本文围绕后量子密码迁移中的混合数字签名方案，研究传统签名与后量子签名不同组合方式对安全性和性能开销的影响。作者系统评估了串联（Concatenation）、嵌套（Nesting）和融合（Fusion）三类组合方式，覆盖六种算法配对和五种消息长度，并测量签名与验证的 CPU 开销及编码长度。实验结果表明，强嵌套方案在所有六种算法配对中的 CPU 开销均高于串联方案，而融合方案在部分配对中可将签名长度缩短 32 字节。最后，本文结合五类实际部署场景，分析不同签名组合在独立签名对象、密钥共享及传统验证路径保留等条件下的安全保证，为后量子混合签名方案的设计与部署提供参考。"
+}

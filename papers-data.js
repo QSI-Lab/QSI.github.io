@@ -228,6 +228,29 @@ window.LAB_PAPERS_BUNDLE = {
       "pdf": "https://wellido.github.io/paper/DS4LLM.pdf"
     },
     {
+      "id": "ARXIV2026HSBenchmark",
+      "title": "Benchmarking Hybrid Signatures: Resource Costs, Security Applicability, and Deployment Trade-offs",
+      "authors": "Mengqi Feng, Runze Zhao, Fanqi Kong, Zhaoxuan Li, Ziming Zhao*",
+      "year": 2026,
+      "venue": "arxiv",
+      "ccf": "N",
+      "core": "N",
+      "thcpl": "N",
+      "type": "conference",
+      "accepted": false,
+      "ncsCategory": "NONE",
+      "sciZone": "NONE",
+      "fields": [
+        "网络安全"
+      ],
+      "researchDirections": [
+        "后量子密码",
+        "混合签名"
+      ],
+      "link": "https://arxiv.org/html/2612.21855",
+      "abstract": "本文围绕后量子密码迁移中的混合数字签名方案，研究传统签名与后量子签名不同组合方式对安全性和性能开销的影响。作者系统评估了串联（Concatenation）、嵌套（Nesting）和融合（Fusion）三类组合方式，覆盖六种算法配对和五种消息长度，并测量签名与验证的 CPU 开销及编码长度。实验结果表明，强嵌套方案在所有六种算法配对中的 CPU 开销均高于串联方案，而融合方案在部分配对中可将签名长度缩短 32 字节。最后，本文结合五类实际部署场景，分析不同签名组合在独立签名对象、密钥共享及传统验证路径保留等条件下的安全保证，为后量子混合签名方案的设计与部署提供参考。"
+    },
+    {
       "id": "ARXIV2026HumanintheLoopforFuzzTesting",
       "title": "Human in the Loop for Fuzz Testing: Literature Review and the Road Ahead",
       "authors": "JIONGCHI YU#, XIAOLIN WEN#, SIZHE CHENG, XIAOFEI XIE,QIANG HU*,  YONG WANG*",
@@ -293,6 +316,29 @@ window.LAB_PAPERS_BUNDLE = {
       ],
       "link": "https://arxiv.org/pdf/2602.00016",
       "abstract": "随着 LLM 被广泛用于情感陪伴和智能体系统，保持其人格的一致性对用户信任很重要，但现有研究忽视了人格会随情境变化这一心理学事实。为此，作者提出了 PTCBench，在不同地点与人生事件等 12 类情境下系统评估 LLM 的人格一致性，并发现某些情境会显著改变模型的人格特征，甚至影响其推理能力。"
+    },
+    {
+      "id": "ARXIV2026StreamSTWM",
+      "title": "Fast World Models Without Losing Sight of Objects",
+      "authors": "Xingdong Li, Junyu Chen, Jiaxiang Zhou, Fangming Zhao, Xiaofei Xie, Ziming Zhao*",
+      "year": 2026,
+      "venue": "arxiv",
+      "ccf": "N",
+      "core": "N",
+      "thcpl": "N",
+      "type": "conference",
+      "accepted": false,
+      "ncsCategory": "NONE",
+      "sciZone": "NONE",
+      "fields": [
+        "人工智能"
+      ],
+      "researchDirections": [
+        "具身智能",
+        "世界模型"
+      ],
+      "link": "https://arxiv.org/html/2612.20875",
+      "abstract": "本文提出了 StreamST-WM，一种基于联合嵌入预测架构（JEPA）的物体中心世界模型，旨在解决现有世界模型在规划速度与物体级感知精度之间难以兼顾的问题。该方法将感知与动态预测解耦：通过多尺度特征金字塔 Tokenizer 提取像素对齐的物体时空特征，并利用因子化预测器对整个规划时域进行单次前向预测，从而兼顾精细的物体表征与高效的规划能力。模型仅需在训练阶段使用模拟器掩码或 SAM 2 生成的伪掩码，测试阶段即可直接基于原始 RGB 视频运行。在遮挡场景下的二维操作、三维多物体预测等任务中，StreamST-WM 相比基于 Slot 的 JEPA 基线实现约 30 倍的规划加速，同时显著提升遮挡条件下的控制性能与位姿预测精度。"
     },
     {
       "id": "ARXIV2026TheFoundationCracks",
@@ -2868,6 +2914,7 @@ window.LAB_PAPERS_BUNDLE = {
     "AI for Science",
     "AI安全",
     "IoT安全",
+    "世界模型",
     "云计算与云服务器",
     "代码修复",
     "代码安全",
@@ -2904,6 +2951,7 @@ window.LAB_PAPERS_BUNDLE = {
     "模型推理",
     "模型调度",
     "比特翻转",
+    "混合签名",
     "游戏测试",
     "漏洞检测",
     "碳感知算网",
