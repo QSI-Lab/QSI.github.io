@@ -879,6 +879,74 @@ window.LAB_PAPERS_BUNDLE = {
       "abstract": "本文从网络系统视角研究混合量子-经典算法的端到端性能瓶颈，指出频繁细粒度通信、主机 CPU 介入和尾延迟放大会使经典优化控制环成为扩展性障碍。论文提出 QCLINK，一个基于 SmartNIC 的卸载框架，将参数扰动、梯度估计和迭代控制等混合优化逻辑下沉到网络数据平面执行。QCLINK 结合 RDMA 实现经典控制器与量子后端之间的低延迟、CPU-bypass 通信，从而降低每轮迭代开销并缓解控制环抖动。原型实验表明，相比以主机为中心的基线方案，QCLINK 能显著改善单次迭代延迟和端到端完成时间，同时稳定尾延迟并释放主机 CPU 资源。"
     },
     {
+      "id": "ICLR2027ActCIBench",
+      "title": "LaDyP: Phase-Aware Action Chunking",
+      "authors": "Fanqi Kong, Zhipeng Liu, Xiaofei Yue, Fulun Ye, Fangming Zhao, Ziming Zhao*",
+      "year": 2027,
+      "venue": "ICLR",
+      "ccf": "A",
+      "core": "A*",
+      "thcpl": "A",
+      "type": "conference",
+      "accepted": false,
+      "ncsCategory": "NONE",
+      "sciZone": "NONE",
+      "fields": [
+        "人工智能"
+      ],
+      "researchDirections": [
+        "软件工程",
+        "代码智能体"
+      ],
+      "link": "",
+      "abstract": "本文提出了 ActCI-Bench，一个用于评估持续集成（CI）维护智能体选择性决策能力的基准，重点研究智能体面对 CI 运行失败时，能否正确判断是否应该修改代码、采取非代码修复措施或将问题交由其他负责人处理。该基准收集了1,543个真实 CI 失败案例，从当前开发者是否应介入、故障根因及合理响应方式三个维度进行标注，并结合日志、代码仓库上下文、CI 历史记录和开发者处理信息开展评估。实验发现，其中33%的失败案例不适合由当前开发者修复，现有仓库感知智能体虽然具有较高的分类性能，但仍会在41%–48%的不可修复案例中错误地提出代码补丁。研究进一步表明，丰富上下文信息以及先诊断、后响应的工作流程能够改善决策质量，强调了代码智能体不仅需要具备修复能力，还应具备判断何时不应修复的能力。"
+    },
+    {
+      "id": "ICLR2027LaDyP",
+      "title": "LaDyP: Phase-Aware Action Chunking",
+      "authors": "Jiaxiang Zhou, Yuhao Chen, Fanqi Kong, Yiquan Zhou, Yizheng Huang, Yu Peng, Ziming Zhao*",
+      "year": 2027,
+      "venue": "ICLR",
+      "ccf": "A",
+      "core": "A*",
+      "thcpl": "A",
+      "type": "conference",
+      "accepted": false,
+      "ncsCategory": "NONE",
+      "sciZone": "NONE",
+      "fields": [
+        "人工智能"
+      ],
+      "researchDirections": [
+        "具身智能"
+      ],
+      "link": "",
+      "abstract": "本文提出了一种面向机器人动作分块策略的阶段感知方法 LaDyP（Phase-Aware Action Chunking），旨在解决长时序任务中动作衔接和子任务切换容易失败的问题。该方法通过离线标注交互阶段、角色进度及控制边界信息，预测当前任务阶段、局部执行进度以及未来动作切换的可能性，并将这些信息融入动作生成过程。实验在 LIBERO 的四个基准任务上开展，结果表明，LaDyP 将 LIBERO-Long 上 Flow 策略的成功率从 49.2% 提升至 57.5%，将 SmolVLA 的成功率从 71.8% 提升至 78.7%。进一步分析表明，该方法主要改善了机器人在物体交互、动作释放和子任务切换等关键阶段的执行表现。"
+    },
+    {
+      "id": "ICLR2027SuffixSpec",
+      "title": "SuffixSpec: Hierarchical Context-Aware Memory for Training-Free Speculative Decoding",
+      "authors": "Fangming Zhao, Xiaofei Yue, Fulun Ye, Yu Peng, Junyu Chen, Tingting Li, Ziming Zhao*",
+      "year": 2027,
+      "venue": "ICLR",
+      "ccf": "A",
+      "core": "A*",
+      "thcpl": "A",
+      "type": "conference",
+      "accepted": false,
+      "ncsCategory": "NONE",
+      "sciZone": "NONE",
+      "fields": [
+        "人工智能"
+      ],
+      "researchDirections": [
+        "大模型",
+        "投机解码"
+      ],
+      "link": "",
+      "abstract": "本文提出了 SuffixSpec，一种面向免训练推测解码（Training-Free Speculative Decoding）的层次化上下文感知记忆机制，旨在提升大语言模型长文本生成的推理效率。该方法构建了由后缀级、Token级和全局级记忆组成的分层结构，按照上下文相关性逐级检索目标模型的历史预测信息，并通过双时间尺度更新机制和预算约束的树形候选构建策略，提高候选 Token 的生成与验证效率。在7个任务、3种不同规模模型（8B–32B）的实验中，SuffixSpec 相比自回归解码最高实现2.37倍加速，相比最强免训练基线最高实现1.97倍加速。进一步在 SGLang 和 Qwen3-8B 上的实验表明，该方法在2K和8K上下文长度下分别实现2.26倍和2.51倍加速，同时仅增加约67 MiB的GPU显存开销。"
+    },
+    {
       "id": "ICME2026EMISCFEIG",
       "title": "Towards Efficient Medical Image Segmentation via Collaborative Feature Enhancement and Inception GroupMamba",
       "authors": "Fanqi Kong , Yuhan Chen, Ziming Zhao*",
@@ -2943,6 +3011,7 @@ window.LAB_PAPERS_BUNDLE = {
     "云计算与云服务器",
     "代码修复",
     "代码安全",
+    "代码智能体",
     "僵尸网络",
     "入侵检测",
     "具身智能",
@@ -2966,6 +3035,7 @@ window.LAB_PAPERS_BUNDLE = {
     "大语言模型",
     "实证研究",
     "强化学习",
+    "投机解码",
     "推理与调度",
     "推理加速",
     "文生图",
@@ -2992,6 +3062,7 @@ window.LAB_PAPERS_BUNDLE = {
     "联邦学习",
     "超导量子计算机",
     "超算",
+    "软件工程",
     "软件测试",
     "软硬件部署",
     "量子EDA",

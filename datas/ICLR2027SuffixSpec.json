@@ -1,0 +1,23 @@
+{
+    "id": "ICLR2027SuffixSpec",
+    "title": "SuffixSpec: Hierarchical Context-Aware Memory for Training-Free Speculative Decoding",
+    "authors": "Fangming Zhao, Xiaofei Yue, Fulun Ye, Yu Peng, Junyu Chen, Tingting Li, Ziming Zhao*",
+    "year": 2027,
+    "venue": "ICLR",
+    "ccf": "A",
+    "core": "A*",
+    "thcpl": "A",
+    "type": "conference",
+    "accepted": false,
+    "ncsCategory": "NONE",
+    "sciZone": "NONE",
+    "fields": [
+        "人工智能"
+    ],
+    "researchDirections": [
+        "大模型",
+		"投机解码"
+    ],
+    "link": "",
+    "abstract": "本文提出了 SuffixSpec，一种面向免训练推测解码（Training-Free Speculative Decoding）的层次化上下文感知记忆机制，旨在提升大语言模型长文本生成的推理效率。该方法构建了由后缀级、Token级和全局级记忆组成的分层结构，按照上下文相关性逐级检索目标模型的历史预测信息，并通过双时间尺度更新机制和预算约束的树形候选构建策略，提高候选 Token 的生成与验证效率。在7个任务、3种不同规模模型（8B–32B）的实验中，SuffixSpec 相比自回归解码最高实现2.37倍加速，相比最强免训练基线最高实现1.97倍加速。进一步在 SGLang 和 Qwen3-8B 上的实验表明，该方法在2K和8K上下文长度下分别实现2.26倍和2.51倍加速，同时仅增加约67 MiB的GPU显存开销。"
+}

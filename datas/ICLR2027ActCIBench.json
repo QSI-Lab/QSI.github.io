@@ -1,0 +1,23 @@
+{
+    "id": "ICLR2027ActCIBench",
+    "title": "LaDyP: Phase-Aware Action Chunking",
+    "authors": "Fanqi Kong, Zhipeng Liu, Xiaofei Yue, Fulun Ye, Fangming Zhao, Ziming Zhao*",
+    "year": 2027,
+    "venue": "ICLR",
+    "ccf": "A",
+    "core": "A*",
+    "thcpl": "A",
+    "type": "conference",
+    "accepted": false,
+    "ncsCategory": "NONE",
+    "sciZone": "NONE",
+    "fields": [
+        "人工智能"
+    ],
+    "researchDirections": [
+        "软件工程",
+		"代码智能体"
+    ],
+    "link": "",
+    "abstract": "本文提出了 ActCI-Bench，一个用于评估持续集成（CI）维护智能体选择性决策能力的基准，重点研究智能体面对 CI 运行失败时，能否正确判断是否应该修改代码、采取非代码修复措施或将问题交由其他负责人处理。该基准收集了1,543个真实 CI 失败案例，从当前开发者是否应介入、故障根因及合理响应方式三个维度进行标注，并结合日志、代码仓库上下文、CI 历史记录和开发者处理信息开展评估。实验发现，其中33%的失败案例不适合由当前开发者修复，现有仓库感知智能体虽然具有较高的分类性能，但仍会在41%–48%的不可修复案例中错误地提出代码补丁。研究进一步表明，丰富上下文信息以及先诊断、后响应的工作流程能够改善决策质量，强调了代码智能体不仅需要具备修复能力，还应具备判断何时不应修复的能力。"
+}
