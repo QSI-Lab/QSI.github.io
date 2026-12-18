@@ -276,9 +276,9 @@
       {
         tone: "sky",
         metrics: [
-          { label: "中科院 1–2区", value: rankCount("casZone", "1区", "2区") },
-          { label: "新锐 1–2区", value: rankCount("xrZone", "1区", "2区") },
-          { label: "JCR Q1–Q2", value: rankCount("jcrQuartiles", "Q1", "Q2") },
+          { label: "中科院 1-2区", value: rankCount("casZone", "1区", "2区") },
+          { label: "新锐 1-2区", value: rankCount("xrZone", "1区", "2区") },
+          { label: "JCR Q1-Q2", value: rankCount("jcrQuartiles", "Q1", "Q2") },
         ],
       },
       {
