@@ -19,7 +19,8 @@
 
 1. 把生成的 JSON代码保存为json文件，json文件保存到 `datas/` 目录
 2. 手动把对应 PNG 图片放到 `figures/` 目录
-3. 自行或联系管理员重新生成合并文件：
+3. 如果论文用到了新的研究方向，先在根目录的 [research-directions.json](research-directions.json) 中给它归类。
+4. 自行或联系管理员重新生成合并文件：
 
 ```bash
 #在项目根目录执行
@@ -30,7 +31,29 @@ python scripts/build_papers_bundle.py
 
 - `papers-data.js`
 
-页面默认读取 `papers-data.js`。
+页面从 `papers-data.js` 一次读取论文和研究方向树。本地可以直接打开 `index.html` 预览。
+
+### 维护研究方向树
+
+在 [research-directions.json](research-directions.json) 中调整分组、名称和顺序。首页默认显示前两层，点击分组可展开或收起，点击具体方向才会筛选论文。
+
+下面的片段展示了一个一级分组和两个二级分组。
+
+```json
+{
+  "label": "量子科技",
+  "children": [
+    { "label": "量子计算与硬件", "children": ["量子计算", "量子芯片"] },
+    { "label": "量子智能与软件", "children": ["量子智能", "量子软工"] }
+  ]
+}
+```
+
+- 根数组及各分组的 `children` 均为 1 到 6 项。满 6 项时可增加子分组，把相关方向移入其中。
+- 分组用 `label` 和 `children` 表示。叶节点是字符串，须与论文的 `researchDirections` 中的名称一致，每个方向在树中只写一次。
+- 可以预留暂无论文的方向。打包时会隐藏这些方向和空分组。遗漏论文使用的方向、重复填写方向或超过分支上限时，脚本会报错并保留原来的合并文件。
+
+只改分组也要在项目根目录运行 `python scripts/build_papers_bundle.py`，并将更新后的 `papers-data.js` 与 JSON 一起提交。
 
 ## 2. 文件命名规则
 

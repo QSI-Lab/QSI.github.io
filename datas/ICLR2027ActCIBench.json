@@ -1,6 +1,6 @@
 {
     "id": "ICLR2027ActCIBench",
-    "title": "LaDyP: Phase-Aware Action Chunking",
+    "title": "ActCI-Bench: Evaluating Selective Decisions in CI Maintenance Agents",
     "authors": "Fanqi Kong, Zhipeng Liu, Xiaofei Yue, Fulun Ye, Fangming Zhao, Ziming Zhao*",
     "year": 2027,
     "venue": "ICLR",

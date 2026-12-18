@@ -1,6 +1,6 @@
-(async function () {
-  const manifest = window.LAB_PAPERS_DATA || {};
-  const bundle = window.LAB_PAPERS_BUNDLE;
+(function () {
+  const dataset = window.LAB_PAPERS_BUNDLE;
+  const directionPaths = new Map([["ALL", "展开分组，选择研究方向"]]);
 
   const state = {
     selectedCCF: "ALL",
@@ -113,46 +113,53 @@
     activeSummary: document.getElementById("activeSummary"),
     sortControls: document.getElementById("sortControls"),
     papersList: document.getElementById("papersList"),
+    emptyResults: document.getElementById("emptyResults"),
   };
 
-  let dataset = null;
   let papers = [];
   let years = [];
-  let mainEventsBound = false;
+  let searchTimer;
 
   try {
-    if (!bundle || !Array.isArray(bundle.papers)) {
-      throw new Error("papers-data.js format is invalid");
+    if (!dataset || !dataset.papers?.length || !Array.isArray(dataset.directionTree)) {
+      throw new Error("请运行 python scripts/build_papers_bundle.py 生成论文数据和研究方向树。");
     }
 
-    applyDataset(createBundledDataset(manifest, bundle));
+    papers = dataset.papers.map(function (raw) {
+      const paper = normalizePaper(raw, raw.id || raw.title || "paper");
+      paper.searchText = [
+        paper.title, paper.authors, paper.venue, paper.abstract,
+        paper.researchDirections.join(" "), getNCSLabel(paper.ncsCategory), getSCILabel(paper.sciZone),
+      ].join("\n").toLowerCase();
+      return paper;
+    });
+    years = Array.from(new Set(papers.map(paper => paper.year))).sort((a, b) => b - a);
+
+    bindMainEvents();
+    renderStats();
+    renderFilters();
+    sortPapers();
+    // Keep each card and its lazy-loaded image alive across filter changes.
+    elements.papersList.innerHTML = papers.map(renderPaperCard).join("");
+    papers.forEach((paper, index) => {
+      paper.card = elements.papersList.children[index];
+    });
+    renderResults();
   } catch (error) {
     console.error(error);
     renderFatalState(error);
   }
 
-  function applyDataset(nextDataset) {
-    dataset = enrichDataset(nextDataset);
-    papers = dataset.papers.slice();
-    years = Array.from(new Set(papers.map(function (paper) { return paper.year; }))).sort(function (left, right) {
-      return right - left;
-    });
-
-    if (!mainEventsBound) {
-      bindMainEvents();
-      mainEventsBound = true;
+  function bindMainEvents() {
+    function scheduleSearch(event) {
+      clearTimeout(searchTimer);
+      if (event.isComposing) return;
+      state.searchQuery = event.target.value;
+      searchTimer = setTimeout(renderResults, 120);
     }
 
-    renderStats();
-    renderFilters();
-    renderResults();
-  }
-
-  function bindMainEvents() {
-    elements.searchInput.addEventListener("input", function (event) {
-      state.searchQuery = event.target.value;
-      renderResults();
-    });
+    elements.searchInput.addEventListener("input", scheduleSearch);
+    elements.searchInput.addEventListener("compositionend", scheduleSearch);
 
     elements.filterRows.addEventListener("click", function (event) {
       const button = event.target.closest("[data-filter]");
@@ -164,35 +171,31 @@
       const key = button.dataset.filter;
       const rawValue = button.dataset.value;
 
-      if (!key) {
+      if (String(state[key]) === rawValue) {
         return;
       }
 
-      if (key === "selectedYear") {
-        state.selectedYear = rawValue === "ALL" ? "ALL" : Number(rawValue);
-      } else {
-        state[key] = rawValue;
-      }
-
-      renderFilters();
+      state[key] = key === "selectedYear" && rawValue !== "ALL" ? Number(rawValue) : rawValue;
+      syncFilterButtons();
       renderResults();
     });
 
     elements.clearFiltersBtn.addEventListener("click", function () {
       resetState();
-      renderFilters();
+      syncFilterButtons();
       renderResults();
     });
 
     elements.sortControls.addEventListener("click", function (event) {
       const button = event.target.closest("[data-sort-order]");
 
-      if (!button) {
+      if (!button || button.dataset.sortOrder === state.yearSortOrder) {
         return;
       }
 
       state.yearSortOrder = button.dataset.sortOrder === "ASC" ? "ASC" : "DESC";
-      renderSortControls();
+      sortPapers();
+      elements.papersList.replaceChildren(...papers.map(paper => paper.card));
       renderResults();
     });
 
@@ -205,7 +208,6 @@
 
       const figure = image.closest(".paper-card__figure");
       const media = figure ? figure.querySelector(".paper-card__figure-media") : null;
-      const figureFile = figure ? figure.dataset.figureFile : "";
 
       if (!figure || !media || figure.classList.contains("is-missing")) {
         return;
@@ -433,7 +435,6 @@
           function (value) {
             return value === "ALL" ? papers.length : papers.filter(function (paper) { return paper.ccf === value; }).length;
           },
-          state.selectedCCF,
           function (value) {
             return CHIP_TONES.ccf[value];
           },
@@ -454,7 +455,6 @@
           function (value) {
             return value === "ALL" ? papers.length : papers.filter(function (paper) { return paper.core === value; }).length;
           },
-          state.selectedCORE,
           function (value) {
             return CHIP_TONES.core[value];
           },
@@ -475,7 +475,6 @@
           function (value) {
             return value === "ALL" ? papers.length : papers.filter(function (paper) { return paper.thcpl === value; }).length;
           },
-          state.selectedTHCPL,
           function (value) {
             return CHIP_TONES.thcpl[value];
           },
@@ -492,7 +491,6 @@
           function (value) {
             return value === "ALL" ? papers.length : papers.filter(function (paper) { return paper.ncsCategory === value; }).length;
           },
-          state.selectedNCS,
           function (value) {
             return CHIP_TONES.ncs[value];
           },
@@ -509,7 +507,6 @@
           function (value) {
             return value === "ALL" ? papers.length : papers.filter(function (paper) { return paper.sciZone === value; }).length;
           },
-          state.selectedSCI,
           function (value) {
             return CHIP_TONES.sci[value];
           },
@@ -518,33 +515,18 @@
       createFilterRow(
         "研究领域",
         createOptionButtons(
-          ["ALL"].concat(dataset.ccfFields),
+          ["ALL"].concat(fieldLabels(dataset.ccfFields)),
           "selectedField",
           function (value) {
-            return value === "ALL" ? "全部" : dataset.ccfFieldAbbr[value];
+            return value === "ALL" ? "全部" : value;
           },
           null,
-          state.selectedField,
           function () {
             return CHIP_TONES.field;
           },
         ),
       ),
-      createFilterRow(
-        "研究方向",
-        createOptionButtons(
-          ["ALL"].concat(dataset.researchDirections),
-          "selectedDirection",
-          function (value) {
-            return value === "ALL" ? "全部" : value;
-          },
-          null,
-          state.selectedDirection,
-          function () {
-            return CHIP_TONES.direction;
-          },
-        ),
-      ),
+      createFilterRow("研究方向", createDirectionTree()),
       createFilterRow(
         "年份 / 类型",
         createOptionButtons(
@@ -554,7 +536,6 @@
             return value === "ALL" ? "全部年份" : String(value);
           },
           null,
-          state.selectedYear,
           function () {
             return CHIP_TONES.year;
           },
@@ -570,7 +551,6 @@
               return value === "journal" ? "期刊" : "会议";
             },
             null,
-            state.selectedType,
             function () {
               return CHIP_TONES.type;
             },
@@ -592,129 +572,128 @@
     );
   }
 
-  function createOptionButtons(options, key, labelResolver, countResolver, activeValue, toneResolver) {
-    return options
-      .map(function (value) {
-        const isActive = String(activeValue) === String(value);
-        const count = typeof countResolver === "function" ? countResolver(value) : null;
-        const toneClass = toneResolver(value);
+  function createOptionButtons(options, key, labelResolver, countResolver, toneResolver) {
+    return options.map(function (value) {
+      const count = countResolver ? countResolver(value) : null;
+      return createChip(key, value, labelResolver(value), toneResolver(value), count);
+    }).join("");
+  }
 
-        return (
-          '<button type="button" class="chip ' +
-          toneClass +
-          (isActive ? " is-active" : "") +
-          '" data-filter="' +
-          escapeAttribute(key) +
-          '" data-value="' +
-          escapeAttribute(String(value)) +
-          '">' +
-          '<span>' +
-          escapeHtml(labelResolver(value)) +
-          "</span>" +
-          (count === null ? "" : '<span class="chip__count">(' + count + ")</span>") +
-          "</button>"
-        );
-      })
-      .join("");
+  function createChip(key, value, label, tone, count = null) {
+    const active = String(state[key]) === String(value);
+    return `<button type="button" class="chip ${tone}${active ? " is-active" : ""}"
+      data-filter="${key}" data-value="${escapeAttribute(value)}" aria-pressed="${active}">
+      <span>${escapeHtml(label)}</span>
+      ${count === null ? "" : '<span class="chip__count">(' + count + ")</span>"}
+    </button>`;
+  }
+
+  function createDirectionTree() {
+    function renderNode(node, parents) {
+      if (typeof node === "string") {
+        directionPaths.set(node, [...parents, node].join(" / "));
+        return createChip("selectedDirection", node, node, CHIP_TONES.direction);
+      }
+
+      // Opening level one exposes level two. Deeper branches start closed.
+      const path = [...parents, node.label];
+      const children = node.children.map(child => renderNode(child, path)).join("");
+      return `<details${path.length === 1 ? " open" : ""}>
+        <summary>${escapeHtml(node.label)}</summary>
+        <div class="direction-children">${children}</div>
+      </details>`;
+    }
+
+    const tree = dataset.directionTree.map(node => renderNode(node, [])).join("");
+    return `<div class="direction-filter">
+      <div class="direction-toolbar">
+        ${createChip("selectedDirection", "ALL", "全部", CHIP_TONES.direction)}
+        <span id="directionHint">${directionPaths.get("ALL")}</span>
+      </div>
+      <div class="direction-tree" role="group" aria-label="研究方向">${tree}</div>
+    </div>`;
+  }
+
+  function syncFilterButtons() {
+    elements.filterRows.querySelectorAll("[data-filter]").forEach(function (button) {
+      const active = button.dataset.value === String(state[button.dataset.filter]);
+      if (active !== button.classList.contains("is-active")) {
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+      }
+    });
+
+    document.getElementById("directionHint").textContent = directionPaths.get(state.selectedDirection);
   }
 
   function renderResults() {
-    const filteredPapers = getFilteredPapers();
-    const hasCriteria = hasActiveCriteria();
+    clearTimeout(searchTimer);
+    const query = state.searchQuery.trim().toLowerCase();
+    let count = 0;
+    for (const paper of papers) {
+      const hidden = !matchesFilters(paper, query);
+      if (!hidden) count++;
+      if (paper.card.hidden !== hidden) {
+        paper.card.hidden = hidden;
+      }
+    }
 
     elements.resultsCount.innerHTML =
-      '显示 <strong>' + filteredPapers.length + "</strong> / " + papers.length + " 篇论文";
-    elements.activeSummary.textContent = buildActiveSummary(filteredPapers.length);
-    elements.clearFiltersBtn.hidden = !hasCriteria;
-    renderSortControls();
-
-    if (!papers.length) {
-      elements.papersList.innerHTML =
-        '<div class="empty-state">' +
-        "<h3>论文数据未加载成功</h3>" +
-        "<p>请检查 data.js、datas 目录，以及是否通过本地 HTTP 服务打开了页面。</p>" +
-        "</div>";
-      return;
-    }
-
-    if (!filteredPapers.length) {
-      elements.papersList.innerHTML =
-        '<div class="empty-state">' +
-        "<h3>没有找到符合条件的论文</h3>" +
-        "<p>可以尝试放宽筛选条件，或点击上方“清除筛选”恢复全部论文。</p>" +
-        "</div>";
-      return;
-    }
-
-    elements.papersList.innerHTML = filteredPapers
-      .map(function (paper) {
-        return renderPaperCard(paper);
-      })
-      .join("");
+      '显示 <strong>' + count + "</strong> / " + papers.length + " 篇论文";
+    elements.activeSummary.textContent = buildActiveSummary(count);
+    elements.clearFiltersBtn.hidden = !hasActiveCriteria();
+    elements.emptyResults.hidden = count !== 0;
   }
 
-  function getFilteredPapers() {
-    const query = state.searchQuery.trim().toLowerCase();
-
-    return papers.filter(function (paper) {
-      if (state.selectedCCF !== "ALL" && paper.ccf !== state.selectedCCF) {
-        return false;
-      }
-
-      if (state.selectedCORE !== "ALL" && paper.core !== state.selectedCORE) {
-        return false;
-      }
-
-      if (state.selectedTHCPL !== "ALL" && paper.thcpl !== state.selectedTHCPL) {
-        return false;
-      }
-
-      if (state.selectedNCS !== "ALL" && paper.ncsCategory !== state.selectedNCS) {
-        return false;
-      }
-
-      if (state.selectedSCI !== "ALL" && paper.sciZone !== state.selectedSCI) {
-        return false;
-      }
-
-      if (state.selectedField !== "ALL" && !paper.fields.includes(state.selectedField)) {
-        return false;
-      }
-
-      if (state.selectedDirection !== "ALL" && !paper.researchDirections.includes(state.selectedDirection)) {
-        return false;
-      }
-
-      if (state.selectedYear !== "ALL" && paper.year !== state.selectedYear) {
-        return false;
-      }
-
-      if (state.selectedType !== "ALL" && paper.type !== state.selectedType) {
-        return false;
-      }
-
-      if (!query) {
-        return true;
-      }
-
-      return [
-        paper.title,
-        paper.authors,
-        paper.venue,
-        paper.abstract,
-        paper.researchDirections.join(" "),
-        getNCSLabel(paper.ncsCategory),
-        getSCILabel(paper.sciZone),
-      ].some(function (value) {
-        return String(value).toLowerCase().includes(query);
-      });
-    }).sort(function (left, right) {
+  function sortPapers() {
+    renderSortControls();
+    papers.sort(function (left, right) {
       if (left.year !== right.year) {
         return state.yearSortOrder === "ASC" ? left.year - right.year : right.year - left.year;
       }
 
       return left.title.localeCompare(right.title);
     });
+  }
+
+  function matchesFilters(paper, query) {
+    if (state.selectedCCF !== "ALL" && paper.ccf !== state.selectedCCF) {
+      return false;
+    }
+
+    if (state.selectedCORE !== "ALL" && paper.core !== state.selectedCORE) {
+      return false;
+    }
+
+    if (state.selectedTHCPL !== "ALL" && paper.thcpl !== state.selectedTHCPL) {
+      return false;
+    }
+
+    if (state.selectedNCS !== "ALL" && paper.ncsCategory !== state.selectedNCS) {
+      return false;
+    }
+
+    if (state.selectedSCI !== "ALL" && paper.sciZone !== state.selectedSCI) {
+      return false;
+    }
+
+    if (state.selectedField !== "ALL" && !paper.fields.includes(state.selectedField)) {
+      return false;
+    }
+
+    if (state.selectedDirection !== "ALL" && !paper.researchDirections.includes(state.selectedDirection)) {
+      return false;
+    }
+
+    if (state.selectedYear !== "ALL" && paper.year !== state.selectedYear) {
+      return false;
+    }
+
+    if (state.selectedType !== "ALL" && paper.type !== state.selectedType) {
+      return false;
+    }
+
+    return !query || paper.searchText.includes(query);
   }
 
   function hasActiveCriteria() {
@@ -757,7 +736,7 @@
     }
 
     if (state.selectedField !== "ALL") {
-      parts.push(dataset.ccfFieldAbbr[state.selectedField]);
+      parts.push(state.selectedField);
     }
 
     if (state.selectedDirection !== "ALL") {
@@ -784,10 +763,6 @@
 
     summary += " · 命中 " + filteredCount + " 篇";
     summary += state.yearSortOrder === "ASC" ? " · 年份升序" : " · 年份降序";
-
-    if (dataset.failedFiles.length) {
-      summary += " · 未加载 " + dataset.failedFiles.length + " 篇数据";
-    }
 
     return summary;
   }
@@ -834,7 +809,7 @@
     ]
       .concat(
         paper.fields.map(function (field) {
-          return '<span class="field-tag">' + escapeHtml(dataset.ccfFieldAbbr[field] || field) + "</span>";
+          return '<span class="field-tag">' + escapeHtml(field) + "</span>";
         }),
       )
       .concat(
@@ -879,7 +854,7 @@
       escapeAttribute(paper.figurePath) +
       '" alt="' +
       escapeAttribute(paper.title + " 本地图") +
-      '" loading="lazy">' +
+      '" loading="lazy" decoding="async">' +
       "</div>" +
       "</figure>" +
       "</div>" +
@@ -906,128 +881,9 @@
     });
   }
 
-  async function loadDataset(sourceManifest) {
-    if (!sourceManifest || !Array.isArray(sourceManifest.paperFiles)) {
-      throw new Error("LAB_PAPERS_DATA.paperFiles is missing. Please check data.js.");
-    }
-
-    const results = await Promise.allSettled(
-      sourceManifest.paperFiles.map(function (fileId) {
-        return loadPaperFile(fileId);
-      }),
-    );
-
-    const loadedPapers = [];
-    const failedFiles = [];
-
-    results.forEach(function (result, index) {
-      if (result.status === "fulfilled") {
-        loadedPapers.push(result.value);
-      } else {
-        failedFiles.push(sourceManifest.paperFiles[index]);
-      }
-    });
-
-    if (!loadedPapers.length && window.location.protocol === "file:") {
-      const localFileError = new Error("浏览器在 file:// 模式下拦截了 datas/*.json 的自动读取。");
-      localFileError.code = "LOCAL_JSON_BLOCKED";
-      throw localFileError;
-    }
-
-    return {
-      ccfFields: sourceManifest.ccfFields || [],
-      researchDirections: sourceManifest.researchDirections || [],
-      ncsCategories: sourceManifest.ncsCategories || [],
-      sciZones: sourceManifest.sciZones || [],
-      ccfFieldAbbr: sourceManifest.ccfFieldAbbr || {},
-      failedFiles: failedFiles,
-      papers: loadedPapers,
-    };
-  }
-
-  function createBundledDataset(sourceManifest, bundlePayload) {
-    const bundledPapers = Array.isArray(bundlePayload.papers) ? bundlePayload.papers : [];
-
-    return {
-      ccfFields: bundlePayload.ccfFields || sourceManifest.ccfFields || [],
-      researchDirections: bundlePayload.researchDirections || sourceManifest.researchDirections || [],
-      ncsCategories: bundlePayload.ncsCategories || sourceManifest.ncsCategories || [],
-      sciZones: bundlePayload.sciZones || sourceManifest.sciZones || [],
-      ccfFieldAbbr: bundlePayload.ccfFieldAbbr || sourceManifest.ccfFieldAbbr || {},
-      failedFiles: [],
-      papers: bundledPapers.map(function (paper) {
-        return normalizePaper(paper, paper.id || paper.title || "paper");
-      }),
-    };
-  }
-
-  function enrichDataset(sourceDataset) {
-    const fields = [];
-    const directions = [];
-    const seenFields = new Set();
-    const seenDirections = new Set();
-
-    (sourceDataset.ccfFields || []).forEach(function (field) {
-      if (!field || seenFields.has(field)) {
-        return;
-      }
-
-      seenFields.add(field);
-      fields.push(field);
-    });
-
-    (sourceDataset.researchDirections || []).forEach(function (direction) {
-      if (!direction || seenDirections.has(direction)) {
-        return;
-      }
-
-      seenDirections.add(direction);
-      directions.push(direction);
-    });
-
-    sourceDataset.papers.forEach(function (paper) {
-      paper.fields.forEach(function (field) {
-        if (!field || seenFields.has(field)) {
-          return;
-        }
-
-        seenFields.add(field);
-        fields.push(field);
-      });
-
-      paper.researchDirections.forEach(function (direction) {
-        if (!direction || seenDirections.has(direction)) {
-          return;
-        }
-
-        seenDirections.add(direction);
-        directions.push(direction);
-      });
-    });
-
-    return {
-      ccfFields: fields,
-      researchDirections: directions,
-      ncsCategories: sourceDataset.ncsCategories || [],
-      sciZones: sourceDataset.sciZones || [],
-      ccfFieldAbbr: sourceDataset.ccfFieldAbbr || {},
-      failedFiles: sourceDataset.failedFiles || [],
-      papers: sourceDataset.papers || [],
-    };
-  }
-
-  async function loadPaperFile(fileId) {
-    const response = await fetch("./datas/" + encodeURIComponent(fileId) + ".json", {
-      cache: "reload",
-    });
-
-    if (!response.ok) {
-      throw new Error("Failed to load " + fileId + ".json");
-    }
-
-    const paper = await response.json();
-
-    return normalizePaper(paper, fileId);
+  // Some papers use the short CCF label as their field name.
+  function fieldLabels(fields) {
+    return Array.from(new Set(fields.map(field => dataset.ccfFieldAbbr[field] || field)));
   }
 
   function normalizePaper(paper, fileId) {
@@ -1046,7 +902,7 @@
       sciZone: normalizeJournalTag(paper.sciZone, ["SCI1", "SCI2", "SCI3"], "NONE"),
       type: paper.type === "journal" ? "journal" : "conference",
       accepted: Boolean(paper.accepted),
-      fields: Array.isArray(paper.fields) ? paper.fields : [],
+      fields: Array.isArray(paper.fields) ? fieldLabels(paper.fields) : [],
       researchDirections: researchDirections,
       abstract: paper.abstract || "",
       link: paper.link || "",
@@ -1057,23 +913,9 @@
   }
 
   function normalizeResearchDirections(paper) {
-    const source = Array.isArray(paper.researchDirections)
-      ? paper.researchDirections
-      : Array.isArray(paper.researchDirection)
-        ? paper.researchDirection
-        : typeof paper.researchDirection === "string" && paper.researchDirection.trim()
-          ? [paper.researchDirection.trim()]
-          : [];
-
-    const directions = source
-      .map(function (direction) {
-        return String(direction).trim();
-      })
-      .filter(Boolean);
-
-    return directions.filter(function (direction, index) {
-      return directions.indexOf(direction) === index;
-    });
+    const source = paper.researchDirections ?? paper.researchDirection ?? [];
+    const directions = [source].flat(Infinity).map(value => String(value ?? "").trim()).filter(Boolean);
+    return Array.from(new Set(directions));
   }
 
   function normalizeRank(value, fallback) {

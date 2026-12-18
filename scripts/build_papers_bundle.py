@@ -21,15 +21,8 @@ KNOWN_CCF_FIELDS = [
     "交叉/综合/新兴",
 ]
 
-KNOWN_RESEARCH_DIRECTIONS = [
-    "网络与算网融合",
-    "隐私计算",
-    "大模型推理与训练",
-    "量子智能",
-    "医学智能",
-    "脑机与生成式智能",
-    "AI for Science",
-]
+DIRECTIONS_FILE = Path(__file__).resolve().parents[1] / "research-directions.json"
+MAX_BRANCHES = 6
 
 KNOWN_NCS_CATEGORIES = [
     "NCS",
@@ -73,13 +66,45 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def build_direction_tree(nodes: list, directions: set[str]) -> list:
+    """Validate the full taxonomy, then omit branches with no published papers."""
+    seen = set()
+
+    def visit(children: list, path: str) -> list:
+        if not isinstance(children, list) or not 1 <= len(children) <= MAX_BRANCHES:
+            raise ValueError(f"{path} 必须包含 1 到 {MAX_BRANCHES} 个子节点")
+
+        result = []
+        for node in children:
+            label = node.get("label") if isinstance(node, dict) else node
+            if not isinstance(label, str) or not label.strip() or label != label.strip():
+                raise ValueError(f"{path} 包含无效的节点名称：{label!r}")
+
+            if isinstance(node, dict):
+                branch = visit(node.get("children"), f"{path} / {label}")
+                if branch:
+                    result.append({"label": label, "children": branch})
+            else:
+                if label == "ALL" or label in seen:
+                    raise ValueError(f"{path} 包含重复或保留的研究方向：{label}")
+                seen.add(label)
+                if label in directions:
+                    result.append(label)
+        return result
+
+    tree = visit(nodes, DIRECTIONS_FILE.name)
+    missing = directions - seen
+    if missing:
+        raise ValueError(f"请在 {DIRECTIONS_FILE.name} 中归类新增研究方向：{'、'.join(sorted(missing))}")
+    return tree
+
+
 def build_bundle(datas_dir: Path) -> dict:
     paper_paths = sorted(datas_dir.glob("*.json"))
     papers = []
     ccf_fields = []
-    research_directions = []
+    research_directions = set()
     seen_fields = set()
-    seen_directions = set()
 
     if not paper_paths:
         raise FileNotFoundError(f"No JSON files found in: {datas_dir}")
@@ -98,21 +123,16 @@ def build_bundle(datas_dir: Path) -> dict:
                 seen_fields.add(field)
                 ccf_fields.append(field)
 
-        directions_source = paper.get("researchDirections") if "researchDirections" in paper else paper.get("researchDirection")
-        directions = flatten_to_strings(directions_source)
-
-        for direction in directions:
-            if direction not in seen_directions:
-                seen_directions.add(direction)
-                research_directions.append(direction)
+        directions_source = paper.get("researchDirections", paper.get("researchDirection"))
+        research_directions.update(flatten_to_strings(directions_source))
 
     ordered_fields = ordered_values(ccf_fields, KNOWN_CCF_FIELDS)
-    ordered_directions = ordered_values(research_directions, KNOWN_RESEARCH_DIRECTIONS)
+    direction_tree = json.loads(DIRECTIONS_FILE.read_text(encoding="utf-8"))
 
     return {
         "papers": papers,
         "ccfFields": ordered_fields,
-        "researchDirections": ordered_directions,
+        "directionTree": build_direction_tree(direction_tree, research_directions),
         "ncsCategories": KNOWN_NCS_CATEGORIES,
         "sciZones": KNOWN_SCI_ZONES,
         "ccfFieldAbbr": {
