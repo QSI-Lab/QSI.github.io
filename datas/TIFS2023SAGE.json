@@ -15,7 +15,7 @@
     "网络与信息安全"
   ],
   "researchDirections": [
-    "网络与算网融合"
+    "对抗样本生成"
   ],
   "link": "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=10206",
   "abstract": "SAGE 是一个用于加速黑盒图像对抗样本生成的框架，通过 sLocator 优化初始点、sRudder 优化搜索过程，并结合显著图与边界框信息将扰动更高效地引导到最具攻击性的方向，从而显著降低查询开销。实验表明，SAGE 在 MNIST、CIFAR10、ImageNet 及真实世界 Google Cloud Vision API 上均有效，可将查询次数减少 20% 以上，并将攻击成功率提升至 95%–100%，即使面对经过对抗训练的鲁棒模型仍表现出良好的灵活性、稳定性和低开销。"

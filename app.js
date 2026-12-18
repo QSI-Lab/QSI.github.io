@@ -1,6 +1,7 @@
 (function () {
   const dataset = window.LAB_PAPERS_BUNDLE;
-  const directionPaths = new Map([["ALL", "展开分组，选择研究方向"]]);
+  const directionIndex = new Map();
+  const directionHint = "点击名称筛选论文，点击箭头展开或收起。括号内为该方向的论文总数。";
 
   const state = {
     selectedCCF: "ALL",
@@ -93,13 +94,12 @@
   };
 
   const DIRECTION_BADGES = {
-    "网络与算网融合": "badge--direction-blue",
-    "隐私计算": "badge--direction-violet",
-    "大模型推理与训练": "badge--direction-amber",
-    "量子智能": "badge--direction-cyan",
-    "医学智能": "badge--direction-rose",
-    "脑机与生成式智能": "badge--direction-fuchsia",
-    "AI for Science": "badge--direction-lime",
+    "量子科技": "badge--direction-cyan",
+    "先进计算与网络": "badge--direction-blue",
+    "人工智能": "badge--direction-violet",
+    "交叉科学与智能应用": "badge--direction-lime",
+    "软件工程": "badge--direction-amber",
+    "网络空间安全": "badge--direction-rose",
   };
 
   const elements = {
@@ -125,11 +125,15 @@
       throw new Error("请运行 python scripts/build_papers_bundle.py 生成论文数据和研究方向树。");
     }
 
+    indexDirections(dataset.directionTree, []);
     papers = dataset.papers.map(function (raw) {
       const paper = normalizePaper(raw, raw.id || raw.title || "paper");
+      // A paper with several tags in one branch contributes only once to each ancestor.
+      paper.directionLabels = new Set(paper.researchDirections.flatMap(tag => directionIndex.get(tag).path));
+      paper.directionLabels.forEach(label => directionIndex.get(label).count++);
       paper.searchText = [
         paper.title, paper.authors, paper.venue, paper.abstract,
-        paper.researchDirections.join(" "), getNCSLabel(paper.ncsCategory), getSCILabel(paper.sciZone),
+        [...paper.directionLabels].join(" "), getNCSLabel(paper.ncsCategory), getSCILabel(paper.sciZone),
       ].join("\n").toLowerCase();
       return paper;
     });
@@ -162,6 +166,14 @@
     elements.searchInput.addEventListener("compositionend", scheduleSearch);
 
     elements.filterRows.addEventListener("click", function (event) {
+      const toggle = event.target.closest(".direction-toggle");
+      if (toggle) {
+        const children = document.getElementById(toggle.getAttribute("aria-controls"));
+        children.hidden = !children.hidden;
+        toggle.setAttribute("aria-expanded", String(!children.hidden));
+        return;
+      }
+
       const button = event.target.closest("[data-filter]");
 
       if (!button) {
@@ -588,29 +600,45 @@
     </button>`;
   }
 
-  function createDirectionTree() {
-    function renderNode(node, parents) {
-      if (typeof node === "string") {
-        directionPaths.set(node, [...parents, node].join(" / "));
-        return createChip("selectedDirection", node, node, CHIP_TONES.direction);
-      }
+  function indexDirections(nodes, parents) {
+    for (const node of nodes) {
+      const label = typeof node === "string" ? node : node.label;
+      const path = [...parents, label];
+      directionIndex.set(label, { path, count: 0 });
+      if (node.children) indexDirections(node.children, path);
+    }
+  }
 
-      // Opening level one exposes level two. Deeper branches start closed.
-      const path = [...parents, node.label];
-      const children = node.children.map(child => renderNode(child, path)).join("");
-      return `<details${path.length === 1 ? " open" : ""}>
-        <summary>${escapeHtml(node.label)}</summary>
-        <div class="direction-children">${children}</div>
-      </details>`;
+  function createDirectionTree() {
+    let nextId = 0;
+    function renderNode(node) {
+      const label = typeof node === "string" ? node : node.label;
+      const { path, count } = directionIndex.get(label);
+      const button = createChip("selectedDirection", label, label, CHIP_TONES.direction, count);
+      if (typeof node === "string") return button;
+
+      const expanded = path.length === 1;
+      const id = `direction-children-${nextId++}`;
+      return `<div class="direction-group">
+        <div class="direction-heading">
+          <button type="button" class="direction-toggle" aria-controls="${id}"
+            aria-expanded="${expanded}" aria-label="展开或收起${escapeAttribute(label)}"></button>
+          ${button}
+        </div>
+        <div class="direction-children" id="${id}"${expanded ? "" : " hidden"}>
+          ${node.children.map(renderNode).join("")}
+        </div>
+      </div>`;
     }
 
-    const tree = dataset.directionTree.map(node => renderNode(node, [])).join("");
     return `<div class="direction-filter">
       <div class="direction-toolbar">
-        ${createChip("selectedDirection", "ALL", "全部", CHIP_TONES.direction)}
-        <span id="directionHint">${directionPaths.get("ALL")}</span>
+        ${createChip("selectedDirection", "ALL", "全部", CHIP_TONES.direction, papers.length)}
+        <span id="directionHint">${directionHint}</span>
       </div>
-      <div class="direction-tree" role="group" aria-label="研究方向">${tree}</div>
+      <div class="direction-tree" role="group" aria-label="研究方向">
+        ${dataset.directionTree.map(renderNode).join("")}
+      </div>
     </div>`;
   }
 
@@ -623,7 +651,7 @@
       }
     });
 
-    document.getElementById("directionHint").textContent = directionPaths.get(state.selectedDirection);
+    document.getElementById("directionHint").textContent = directionIndex.get(state.selectedDirection)?.path.join(" / ") || directionHint;
   }
 
   function renderResults() {
@@ -681,7 +709,7 @@
       return false;
     }
 
-    if (state.selectedDirection !== "ALL" && !paper.researchDirections.includes(state.selectedDirection)) {
+    if (state.selectedDirection !== "ALL" && !paper.directionLabels.has(state.selectedDirection)) {
       return false;
     }
 
@@ -796,7 +824,7 @@
     badges.push(renderBadge(paper.type === "journal" ? "期刊" : "会议", "badge--muted"));
 
     paper.researchDirections.forEach(function (direction) {
-      badges.push(renderBadge(direction, DIRECTION_BADGES[direction] || "badge--soft"));
+      badges.push(renderBadge(direction, DIRECTION_BADGES[directionIndex.get(direction).path[0]] || "badge--soft"));
     });
 
     if (paper.accepted) {

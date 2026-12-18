@@ -56,6 +56,7 @@ def parse_args() -> argparse.Namespace:
 def build_direction_tree(nodes: list, directions: set[str]) -> list:
     """Validate the full taxonomy, then omit branches with no published papers."""
     seen = set()
+    leaves = set()
 
     def visit(children: list, path: str) -> list:
         if not isinstance(children, list) or not 1 <= len(children) <= MAX_BRANCHES:
@@ -67,26 +68,28 @@ def build_direction_tree(nodes: list, directions: set[str]) -> list:
             if not isinstance(label, str) or not label.strip() or label != label.strip():
                 raise ValueError(f"{path} 包含无效的节点名称：{label!r}")
 
+            # Both group names and leaf tags are filter keys on the homepage.
+            if label == "ALL" or label in seen:
+                raise ValueError(f"{path} 包含重复或保留的研究方向：{label}")
+            seen.add(label)
             if isinstance(node, dict):
                 branch = visit(node.get("children"), f"{path} / {label}")
                 if branch:
                     result.append({"label": label, "children": branch})
             else:
-                if label == "ALL" or label in seen:
-                    raise ValueError(f"{path} 包含重复或保留的研究方向：{label}")
-                seen.add(label)
+                leaves.add(label)
                 if label in directions:
                     result.append(label)
         return result
 
     tree = visit(nodes, DIRECTIONS_FILE.name)
-    missing = directions - seen
+    missing = directions - leaves
     if missing:
-        raise ValueError(f"请在 {DIRECTIONS_FILE.name} 中归类新增研究方向：{'、'.join(sorted(missing))}")
+        raise ValueError(f"研究方向必须使用 {DIRECTIONS_FILE.name} 中的末级标签：{'、'.join(sorted(missing))}")
     return tree
 
 
-def build_bundle(datas_dir: Path) -> dict:
+def build_bundle(datas_dir: Path, direction_tree: list | None = None) -> dict:
     paper_paths = sorted(datas_dir.glob("*.json"), key=lambda path: path.name.casefold())
     papers = []
     research_directions = set()
@@ -106,7 +109,8 @@ def build_bundle(datas_dir: Path) -> dict:
         directions_source = paper.get("researchDirections", paper.get("researchDirection"))
         research_directions.update(flatten_to_strings(directions_source))
 
-    direction_tree = json.loads(DIRECTIONS_FILE.read_text(encoding="utf-8"))
+    if direction_tree is None:
+        direction_tree = json.loads(DIRECTIONS_FILE.read_text(encoding="utf-8"))
 
     return {
         "papers": papers,
@@ -195,8 +199,17 @@ def main() -> None:
     datas_dir = Path(args.datas_dir).resolve()
     js_output = Path(args.js_output).resolve()
 
-    bundle = build_bundle(datas_dir)
+    direction_tree = json.loads(DIRECTIONS_FILE.read_text(encoding="utf-8"))
+    bundle = build_bundle(datas_dir, direction_tree)
     write_outputs(bundle, js_output)
+
+    # The entry form also needs topics for which no paper has been published yet.
+    if js_output == DIRECTIONS_FILE.with_name("papers-data.js"):
+        catalog = {"ccfFields": KNOWN_CCF_FIELDS, "directionTree": direction_tree}
+        js_output.with_name("data.js").write_text(
+            f"window.LAB_PAPERS_DATA = {json.dumps(catalog, ensure_ascii=False, indent=2)};\n",
+            encoding="utf-8",
+        )
 
     print(f"Merged {len(bundle['papers'])} papers")
     print(f"JS:   {js_output}")

@@ -152,6 +152,7 @@
         line-height: 1.6;
       }
 
+      input[type="search"],
       input[type="text"],
       input[type="number"],
       input[type="url"],
@@ -203,6 +204,36 @@
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
         gap: 10px;
+      }
+
+      .direction-options [hidden] {
+        display: none;
+      }
+
+      .direction-options details {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        margin-top: 6px;
+        padding: 0 10px 6px;
+      }
+
+      .direction-options summary {
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 9px 2px 4px;
+      }
+
+      .direction-options h4 {
+        margin: 12px 0 6px;
+        font-size: 13px;
+        color: var(--text-soft);
+      }
+
+      .direction-options .choice:has(input:checked) {
+        background: var(--primary-soft);
+        color: var(--primary-strong);
+        border-color: var(--primary);
       }
 
       .choice {
@@ -490,10 +521,12 @@
 
               <div class="choice-section field--full">
                 <div class="choice-section__title">研究方向（可多选）</div>
-                <div id="directionsChoices" class="choice-grid"></div>
+                <input id="directionSearch" type="search" aria-label="查找研究方向" placeholder="按板块、方向或具体标签查找" />
+                <div id="directionsChoices" class="direction-options"></div>
+                <div id="selectedDirections" class="field__hint" aria-live="polite"></div>
                 <div class="field">
                   <label for="extraDirectionsInput">附加研究方向</label>
-                  <input id="extraDirectionsInput" type="text" placeholder="多个请用英文逗号分隔，例如：模型推理, 量子软工" />
+                  <input id="extraDirectionsInput" type="text" placeholder="新增标签需先在 research-directions.json 归类，多个用逗号分隔" />
                 </div>
               </div>
 
@@ -559,6 +592,7 @@
       </div>
     </div>
 
+    <script src="./data.js"></script>
     <script>
       (function () {
         const VENUE_PRESETS = [
@@ -596,54 +630,6 @@
           { code: "WWW", venue: "WWW" },
         ];
 
-        const FIELD_OPTIONS = [
-          "计算机体系结构/并行与分布计算/存储系统",
-          "计算机网络",
-          "网络与信息安全",
-          "软件工程/系统软件/程序设计语言",
-          "数据库/数据挖掘/内容检索",
-          "计算机科学理论",
-          "计算机图形学与多媒体",
-          "人工智能",
-          "人机交互与普适计算",
-          "交叉/综合/新兴",
-        ];
-
-        const RESEARCH_DIRECTION_OPTIONS = [
-          "网络与算网融合",
-          "隐私计算",
-          "大模型推理与训练",
-          "量子智能",
-          "医学智能",
-          "医学图像分割",
-          "脑机与生成式智能",
-          "AI for Science",
-          "模型推理",
-          "大模型训练模拟",
-          "大模型多智能体",
-          "网络安全",
-          "量子软工",
-          "量子EDA",
-          "量子网络",
-          "量子数据集",
-          "量子云平台",
-          "量子安全",
-          "加密流量",
-          "AI安全",
-          "IoT安全",
-          "大数据系统优化",
-          "服务器无感知计算",
-          "算力网络",
-          "碳感知算网",
-          "系统取证",
-          "未知检测",
-          "机器学习",
-          "僵尸网络",
-          "端网融合",
-          "云计算与云服务器",
-          "大模型 for 安全",
-        ];
-
         const STOP_WORDS = new Set([
           "a", "an", "the", "for", "and", "or", "to", "of", "in", "on", "via", "with", "under",
           "against", "towards", "toward", "based", "using", "from", "by", "into", "across",
@@ -664,6 +650,8 @@
           doi: document.getElementById("doiInput"),
           accepted: document.getElementById("acceptedInput"),
           fieldsChoices: document.getElementById("fieldsChoices"),
+          directionSearch: document.getElementById("directionSearch"),
+          selectedDirections: document.getElementById("selectedDirections"),
           directionsChoices: document.getElementById("directionsChoices"),
           extraDirections: document.getElementById("extraDirectionsInput"),
           abstract: document.getElementById("abstractInput"),
@@ -681,12 +669,13 @@
           sciZone: document.getElementById("sciZoneSelect"),
         };
 
+        let choiceId = 0;
         init();
 
         function init() {
           renderVenuePresetList();
-          renderChoices(elements.fieldsChoices, FIELD_OPTIONS, "fields");
-          renderChoices(elements.directionsChoices, RESEARCH_DIRECTION_OPTIONS, "directions");
+          renderChoices(elements.fieldsChoices, window.LAB_PAPERS_DATA.ccfFields, "fields");
+          renderDirections(window.LAB_PAPERS_DATA.directionTree);
           bindEvents();
           applyVenuePreset();
           syncJournalTagInputs();
@@ -706,8 +695,8 @@
 
         function renderChoices(container, values, name) {
           container.innerHTML = values
-            .map(function (value, index) {
-              const id = name + "-choice-" + index;
+            .map(function (value) {
+              const id = name + "-choice-" + choiceId++;
               return (
                 '<label class="choice" for="' +
                 escapeAttribute(id) +
@@ -728,7 +717,53 @@
             .join("");
         }
 
+        function renderDirections(tree) {
+          function leafPaths(nodes, parents) {
+            return nodes.flatMap(node => typeof node === "string"
+              ? [[...parents, node]]
+              : leafPaths(node.children, [...parents, node.label]));
+          }
+
+          for (const area of tree) {
+            const panel = document.createElement("details");
+            const summary = document.createElement("summary");
+            summary.textContent = area.label;
+            panel.append(summary);
+            for (const group of area.children) {
+              const section = document.createElement("section");
+              const heading = document.createElement("h4");
+              heading.textContent = group.label;
+              section.append(heading);
+              const grid = document.createElement("div");
+              grid.className = "choice-grid";
+              const paths = leafPaths(group.children, [area.label, group.label]);
+              renderChoices(grid, paths.map(path => path[path.length - 1]), "directions");
+              paths.forEach((path, i) => {
+                grid.children[i].title = path.join(" / ");
+              });
+              section.append(grid);
+              panel.append(section);
+            }
+            elements.directionsChoices.append(panel);
+          }
+        }
+
+        function filterDirections() {
+          const query = elements.directionSearch.value.trim().toLowerCase();
+          for (const panel of elements.directionsChoices.children) {
+            for (const section of panel.querySelectorAll("section")) {
+              for (const choice of section.querySelectorAll(".choice")) {
+                choice.hidden = !choice.title.toLowerCase().includes(query);
+              }
+              section.hidden = !section.querySelector(".choice:not([hidden])");
+            }
+            panel.hidden = !panel.querySelector("section:not([hidden])");
+            panel.open = query ? !panel.hidden : Boolean(panel.querySelector(":checked"));
+          }
+        }
+
         function bindEvents() {
+          elements.directionSearch.addEventListener("input", filterDirections);
           elements.venuePreset.addEventListener("input", function () {
             applyVenuePreset();
             generateJson();
@@ -773,6 +808,7 @@
           elements.resetBtn.addEventListener("click", function () {
             window.setTimeout(function () {
               elements.paperAlias.dataset.userEdited = "";
+              filterDirections();
               applyVenuePreset();
               syncJournalTagInputs();
               generateJson();
@@ -815,6 +851,9 @@
 
         function generateJson() {
           const paper = collectPaperData();
+          elements.selectedDirections.textContent = paper.json.researchDirections.length
+            ? "已选方向 · " + paper.json.researchDirections.join("、")
+            : "展开板块选择具体标签，可跨板块多选。";
           const id = paper.id;
           const jsonText = JSON.stringify(paper.json, null, 2);
 

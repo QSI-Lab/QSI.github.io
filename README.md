@@ -27,33 +27,34 @@
 python scripts/build_papers_bundle.py
 ```
 
-生成后会更新：
-
-- `papers-data.js`
-
-页面从 `papers-data.js` 一次读取论文和研究方向树。本地可以直接打开 `index.html` 预览。
+默认构建会更新两个文件。首页从 `papers-data.js` 读取论文和有成果的研究方向，录入表单从 `data.js` 读取完整方向树和 CCF 领域。两个页面均可在项目目录中直接打开。
 
 ### 维护研究方向树
 
-在 [research-directions.json](research-directions.json) 中调整分组、名称和顺序。首页默认显示前两层，点击分组可展开或收起，点击具体方向才会筛选论文。
+[research-directions.json](research-directions.json) 定义六个板块和 23 个二级方向。分组用 `label` 和 `children` 表示，末级标签为字符串。具体标签可以放在第三级，也可以按主题再分一层。
 
-下面的片段展示了一个一级分组和两个二级分组。
+| 板块 | 二级方向 |
+| --- | --- |
+| 量子科技 | 量子计算与系统、量子软件工程、量子人工智能、量子网络与通信、后量子密码与安全 |
+| 先进计算与网络 | 高性能计算与云计算、计算机网络与算网融合、云边端协同与空天计算、绿色计算与可持续智能 |
+| 人工智能 | 人工智能与机器学习、大模型与智能计算系统、智能体与多智能体系统、具身智能与世界模型 |
+| 交叉科学与智能应用 | 科学计算与科学智能、脑机接口与类脑智能、医学人工智能 |
+| 软件工程 | 智能软件工程、程序分析与形式化验证、软件测试与质量保障、游戏智能与游戏测试 |
+| 网络空间安全 | 网络与系统安全、密码学与隐私计算、人工智能安全与可信智能 |
+
+首页默认展开一级板块。点击箭头展开或收起，点击任一级名称筛选该分支下的论文。数量按该分支内的论文去重，同一篇论文可以出现在多个板块。搜索框也能匹配上级分类名称。
+
+例如，[QRepair](datas/ACL2026QRepair.json) 同时涉及量子软件工程和智能软件工程。论文只需填写末级标签，页面会根据分类树找到所有上级方向。
 
 ```json
 {
-  "label": "量子科技",
-  "children": [
-    { "label": "量子计算与硬件", "children": ["量子计算", "量子芯片"] },
-    { "label": "量子智能与软件", "children": ["量子智能", "量子软工"] }
-  ]
+  "researchDirections": ["量子代码修复", "量子程序验证", "大模型代码修复"]
 }
 ```
 
-- 根数组及各分组的 `children` 均为 1 到 6 项。满 6 项时可增加子分组，把相关方向移入其中。
-- 分组用 `label` 和 `children` 表示。叶节点是字符串，须与论文的 `researchDirections` 中的名称一致，每个方向在树中只写一次。
-- 可以预留暂无论文的方向。打包时会隐藏这些方向和空分组。遗漏论文使用的方向、重复填写方向或超过分支上限时，脚本会报错并保留原来的合并文件。
-
-只改分组也要在项目根目录运行 `python scripts/build_papers_bundle.py`，并将更新后的 `papers-data.js` 与 JSON 一起提交。
+- 各层的分组名和标签名在整棵树中必须唯一，不能使用 `ALL`。根数组和每个 `children` 各含 1 至 6 项。
+- 可预留尚无论文的标签，录入表单可搜索和选择，首页会隐藏空分支。重命名末级标签时，同步修改 `datas/` 中引用它的论文。
+- 修改分类或论文后运行 `python3 scripts/build_papers_bundle.py`，将生成的 `papers-data.js` 和 `data.js` 与 JSON 一起提交。不要直接编辑生成文件。
 
 ## 2. 文件命名规则
 
@@ -98,8 +99,8 @@ IJCAI2026QAgent.png
     "交叉/综合/新兴"
   ],
   "researchDirections": [
-    "量子智能",
-    "大模型推理与训练"
+    "量子任务卸载",
+    "多智能体协作"
   ],
   "link": "https://ijcai.org/",
   "abstract": "这里填写论文摘要。"
@@ -135,7 +136,7 @@ IJCAI2026QAgent.png
 
 ```json
 {
-  "researchDirection": "量子智能"
+  "researchDirection": "量子具身智能"
 }
 ```
 
@@ -143,7 +144,7 @@ IJCAI2026QAgent.png
 
 ```json
 {
-  "researchDirections": ["量子智能", "AI for Science"]
+  "researchDirections": ["量子具身智能", "AI for Science"]
 }
 ```
 
@@ -153,5 +154,5 @@ IJCAI2026QAgent.png
 
 现有示例文件：
 
-- [datas/AAAI2023Purifier.json](/mnt/c/Users/11607/Desktop/lab-papers-static/datas/AAAI2023Purifier.json)
-- [datas/IJCAI2025QuantumServerlessDeployment.json](/mnt/c/Users/11607/Desktop/lab-papers-static/datas/IJCAI2025QuantumServerlessDeployment.json)
+- [模型隐私保护](datas/AAAI2023Purifier.json)
+- [量子线路部署与对比学习](datas/IJCAI2025QCDeploy.json)
