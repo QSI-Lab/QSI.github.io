@@ -177,3 +177,7 @@ IJCAI2026QAgent.png
 
 - [模型隐私保护](datas/AAAI2023Purifier.json)
 - [量子线路部署与对比学习](datas/IJCAI2025QCDeploy.json)
+
+## 访问记录
+
+网站可在后台记录访问、论文链接点击和筛选操作。[采集与导出说明](analytics/README.md) 介绍了本地文件保存、线上接收端配置和原始记录格式。

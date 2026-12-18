@@ -892,10 +892,10 @@
         }),
       )
       .concat(
-        [paper.link ? { label: "原文链接", href: paper.link } : null, paper.pdf ? { label: "PDF", href: paper.pdf } : null, paper.doi ? { label: "DOI", href: paper.doi } : null]
+        [paper.link ? { label: "原文链接", kind: "link", href: paper.link } : null, paper.pdf ? { label: "PDF", kind: "pdf", href: paper.pdf } : null, paper.doi ? { label: "DOI", kind: "doi", href: paper.doi } : null]
           .filter(Boolean)
           .map(function (link) {
-            return '<a class="paper-card__meta-link" href="' + escapeAttribute(link.href) + '" target="_blank" rel="noreferrer">' + escapeHtml(link.label) + "</a>";
+            return '<a class="paper-card__meta-link" data-paper-id="' + escapeAttribute(paper.id) + '" data-kind="' + link.kind + '" href="' + escapeAttribute(link.href) + '" target="_blank" rel="noreferrer">' + escapeHtml(link.label) + "</a>";
           }),
       )
       .join("");

@@ -17,3 +17,7 @@
 *.gz
 *sec0_main.pdf
 *.pyc
+
+# Keep raw visitor events off the public Pages site.
+/analytics/raw/
+/analytics/.wrangler/

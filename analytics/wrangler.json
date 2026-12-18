@@ -1,0 +1,16 @@
+{
+	"name": "qsi-lab-visits",
+	"main": "worker.js",
+	"compatibility_date": "2026-04-01",
+	"workers_dev": true,
+	"observability": {
+		"enabled": false
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "qsi-lab-visits",
+			"database_id": "c668931d-2d1a-4372-aca7-ad4c21be227d"
+		}
+	]
+}
