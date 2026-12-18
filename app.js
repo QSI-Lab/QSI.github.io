@@ -278,9 +278,8 @@
     const thcplACount = papers.filter(function (paper) { return paper.thcpl === "A"; }).length;
     const ncsCount = papers.filter(function (paper) { return paper.ncsCategory === "NCS"; }).length;
     const ncsSubCount = papers.filter(function (paper) { return paper.ncsCategory === "NCS_SUB"; }).length;
-    const sci1Count = papers.filter(function (paper) { return paper.sciZone === "SCI1"; }).length;
-    const sci2Count = papers.filter(function (paper) { return paper.sciZone === "SCI2"; }).length;
-    const rankCount = (key, value) => papers.filter(paper => rankValues(paper, key).includes(value)).length;
+    const rankCount = (key, ...values) =>
+      papers.filter(paper => rankValues(paper, key).some(rank => values.includes(rank))).length;
 
     const cards = [
       { label: "总论文数", value: totalCount, tone: "blue" },
@@ -289,29 +288,36 @@
       { label: "THCPL A 类", value: thcplACount, tone: "rose" },
       { label: "NCS", note: "(nature, cell, science)", value: ncsCount, tone: "violet" },
       { label: "NCS子刊", value: ncsSubCount, tone: "indigo" },
-      { label: "SCI 1区 / 2区", note: "原始标注", value: sci1Count + " / " + sci2Count, tone: "sky" },
-      { label: "CAAI T1", value: rankCount("caai", "T1"), tone: "teal" },
-      { label: "CIE T1", value: rankCount("cie", "T1"), tone: "blue" },
-      { label: "中科院 1区", note: "2025 大类", value: rankCount("casZone", "1区"), tone: "green" },
-      { label: "新锐 1区", note: "2026 大类", value: rankCount("xrZone", "1区"), tone: "indigo" },
-      { label: "JCR Q1", note: "至少一个学科", value: rankCount("jcrQuartiles", "Q1"), tone: "violet" },
+      {
+        tone: "sky",
+        metrics: [
+          { label: "中科院 1–2区", value: rankCount("casZone", "1区", "2区") },
+          { label: "新锐 1–2区", value: rankCount("xrZone", "1区", "2区") },
+          { label: "JCR Q1–Q2", value: rankCount("jcrQuartiles", "Q1", "Q2") },
+        ],
+      },
+      {
+        tone: "teal",
+        metrics: [
+          { label: "CAAI T1", value: rankCount("caai", "T1") },
+          { label: "CIE T1", value: rankCount("cie", "T1") },
+        ],
+      },
     ];
 
     elements.summaryStats.innerHTML = cards
-      .map(function (card) {
-        return (
-          '<article class="stat-card stat-card--' +
-          card.tone +
-          '">' +
-          '<span class="stat-card__value">' +
-          card.value +
-          "</span>" +
-          '<span class="stat-card__label">' +
-          escapeHtml(card.label) +
-          (card.note ? '<small class="stat-card__note">' + escapeHtml(card.note) + "</small>" : "") +
-          "</span>" +
-          "</article>"
-        );
+      .map(card => {
+        const metrics = (card.metrics || [card])
+          .map(item => `
+            <div>
+              <span class="stat-card__value">${item.value}</span>
+              <span class="stat-card__label">${escapeHtml(item.label)}${item.note ? ` <small class="stat-card__note">${escapeHtml(item.note)}</small>` : ""}</span>
+            </div>`)
+          .join('<span class="stat-card__divider" aria-hidden="true">/</span>');
+        return `
+          <article class="stat-card stat-card--${card.tone}${card.metrics ? " stat-card--group" : ""}">
+            <div class="stat-card__metrics">${metrics}</div>
+          </article>`;
       })
       .join("");
 
