@@ -121,8 +121,8 @@ IJCAI2026QAgent.png
 - `accepted`: `true` 或 `false`
 - `ncsCategory`: `NCS` / `NCS_SUB` / `NONE`
 - `sciZone`: `SCI1` / `SCI2` / `SCI3` / `NONE`
-- `fields`: 研究领域，数组，可多个
-- `researchDirections`: 研究方向，数组，可多个
+- `fields` 为研究领域数组，可多选。请使用 CCF 2026 第七版的 10 个领域全称，见 [KNOWN_CCF_FIELDS](scripts/build_papers_bundle.py)。构建时会拒绝简称和自定义领域。
+- `researchDirections` 为细分研究方向数组，可多选。例如医学图像分割论文可以在 `fields` 选择“计算机图形学与多媒体”和“人工智能”，在 `researchDirections` 填写“医学图像分割”。
 - `link`: 原文链接、会议主页、期刊主页等
 - `abstract`: 摘要
 

@@ -515,7 +515,7 @@
       createFilterRow(
         "研究领域",
         createOptionButtons(
-          ["ALL"].concat(fieldLabels(dataset.ccfFields)),
+          ["ALL"].concat(dataset.ccfFields),
           "selectedField",
           function (value) {
             return value === "ALL" ? "全部" : value;
@@ -881,11 +881,6 @@
     });
   }
 
-  // Some papers use the short CCF label as their field name.
-  function fieldLabels(fields) {
-    return Array.from(new Set(fields.map(field => dataset.ccfFieldAbbr[field] || field)));
-  }
-
   function normalizePaper(paper, fileId) {
     const researchDirections = normalizeResearchDirections(paper);
 
@@ -902,7 +897,7 @@
       sciZone: normalizeJournalTag(paper.sciZone, ["SCI1", "SCI2", "SCI3"], "NONE"),
       type: paper.type === "journal" ? "journal" : "conference",
       accepted: Boolean(paper.accepted),
-      fields: Array.isArray(paper.fields) ? fieldLabels(paper.fields) : [],
+      fields: Array.isArray(paper.fields) ? [...new Set(paper.fields)] : [],
       researchDirections: researchDirections,
       abstract: paper.abstract || "",
       link: paper.link || "",

@@ -174,7 +174,7 @@ window.LAB_PAPERS_BUNDLE = {
       "ncsCategory": "NONE",
       "sciZone": "SCI3",
       "fields": [
-        "其他"
+        "交叉/综合/新兴"
       ],
       "researchDirections": [
         "AI for Science"
@@ -196,7 +196,7 @@ window.LAB_PAPERS_BUNDLE = {
       "ncsCategory": "NONE",
       "sciZone": "SCI3",
       "fields": [
-        "其他"
+        "交叉/综合/新兴"
       ],
       "researchDirections": [
         "AI for Science"
@@ -241,7 +241,7 @@ window.LAB_PAPERS_BUNDLE = {
       "ncsCategory": "NONE",
       "sciZone": "NONE",
       "fields": [
-        "网络安全"
+        "网络与信息安全"
       ],
       "researchDirections": [
         "后量子密码",
@@ -518,7 +518,7 @@ window.LAB_PAPERS_BUNDLE = {
       "ncsCategory": "NONE",
       "sciZone": "NONE",
       "fields": [
-        "网络安全",
+        "网络与信息安全",
         "人工智能"
       ],
       "researchDirections": [
@@ -541,8 +541,8 @@ window.LAB_PAPERS_BUNDLE = {
       "ncsCategory": "NONE",
       "sciZone": "NONE",
       "fields": [
-        "软件工程",
-        "网络安全"
+        "软件工程/系统软件/程序设计语言",
+        "网络与信息安全"
       ],
       "researchDirections": [
         "网络安全"
@@ -589,7 +589,7 @@ window.LAB_PAPERS_BUNDLE = {
       "sciZone": "SCI1",
       "fields": [
         "计算机网络",
-        "网络安全",
+        "网络与信息安全",
         "人工智能"
       ],
       "researchDirections": [
@@ -775,8 +775,8 @@ window.LAB_PAPERS_BUNDLE = {
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
       "fields": [
-        "软件工程",
-        "网络安全"
+        "软件工程/系统软件/程序设计语言",
+        "网络与信息安全"
       ],
       "researchDirections": [
         "网络安全"
@@ -821,8 +821,8 @@ window.LAB_PAPERS_BUNDLE = {
       "ncsCategory": "NONE",
       "sciZone": "NONE",
       "fields": [
-        "软件工程",
-        "网络安全",
+        "软件工程/系统软件/程序设计语言",
+        "网络与信息安全",
         "人工智能"
       ],
       "researchDirections": [
@@ -846,7 +846,7 @@ window.LAB_PAPERS_BUNDLE = {
       "ncsCategory": "NONE",
       "sciZone": "NONE",
       "fields": [
-        "网络安全"
+        "网络与信息安全"
       ],
       "researchDirections": [
         "网络安全"
@@ -961,12 +961,11 @@ window.LAB_PAPERS_BUNDLE = {
       "sciZone": "NONE",
       "fields": [
         "计算机图形学与多媒体",
-        "人工智能",
-        "其他",
-        "医疗图像分割"
+        "人工智能"
       ],
       "researchDirections": [
-        "医学智能"
+        "医学智能",
+        "医学图像分割"
       ],
       "link": "",
       "abstract": "本工作面向现代医疗多媒体系统中的医学图像分割场景，研究了兼顾全局建模能力与计算效率的轻量化分割方法。针对现有基于Mamba和状态空间模型的分割网络在复杂解剖结构与噪声干扰下难以有效筛选关键特征，以及多尺度信息融合易削弱长程依赖建模能力的问题，提出了一种轻量级U形网络CEIGM-UNet。该方法设计了协同特征增强层（CFEL）和调制式Inception分组Mamba层（MIGML）：前者在解码过程中强化并传递与分割任务相关的关键特征分布，后者通过通道级特征分配实现多尺度特征细化，同时保留主导性的长程信息传播路径。实验结果表明，CEIGM-UNet在Synapse数据集上取得85.61%的Dice相似系数和10.00 mm的95%豪斯多夫距离，在ACDC数据集上取得92.81%的Dice相似系数和1.05 mm的95%豪斯多夫距离，并在参数量和浮点运算量均低于多种竞争方法的情况下实现了更优的分割性能。此外，跨模态迁移与适配器式微调实验进一步验证了该方法在实际医疗影像分析场景中的部署潜力。"
@@ -1055,8 +1054,8 @@ window.LAB_PAPERS_BUNDLE = {
       "ncsCategory": "NONE",
       "sciZone": "NONE",
       "fields": [
-        "软件工程",
-        "网络安全"
+        "软件工程/系统软件/程序设计语言",
+        "网络与信息安全"
       ],
       "researchDirections": [
         "网络安全"
@@ -1308,7 +1307,7 @@ window.LAB_PAPERS_BUNDLE = {
       "ncsCategory": "NONE",
       "sciZone": "SCI2",
       "fields": [
-        "其他"
+        "交叉/综合/新兴"
       ],
       "researchDirections": [
         "AI for Science"
@@ -1898,7 +1897,7 @@ window.LAB_PAPERS_BUNDLE = {
       "sciZone": "NONE",
       "fields": [
         "计算机网络",
-        "网络安全",
+        "网络与信息安全",
         "人工智能"
       ],
       "researchDirections": [
@@ -1923,7 +1922,7 @@ window.LAB_PAPERS_BUNDLE = {
       "sciZone": "NONE",
       "fields": [
         "计算机网络",
-        "网络安全"
+        "网络与信息安全"
       ],
       "researchDirections": [
         "网络安全"
@@ -1992,7 +1991,7 @@ window.LAB_PAPERS_BUNDLE = {
       "ncsCategory": "NONE",
       "sciZone": "NONE",
       "fields": [
-        "其他"
+        "网络与信息安全"
       ],
       "researchDirections": [
         "网络安全",
@@ -2066,7 +2065,7 @@ window.LAB_PAPERS_BUNDLE = {
       "sciZone": "NONE",
       "fields": [
         "计算机网络",
-        "网络安全",
+        "网络与信息安全",
         "人工智能"
       ],
       "researchDirections": [
@@ -2231,7 +2230,8 @@ window.LAB_PAPERS_BUNDLE = {
       "ncsCategory": "NONE",
       "sciZone": "NONE",
       "fields": [
-        "其他"
+        "计算机体系结构/并行与分布计算/存储系统",
+        "软件工程/系统软件/程序设计语言"
       ],
       "researchDirections": [
         "大数据系统优化"
@@ -2253,7 +2253,7 @@ window.LAB_PAPERS_BUNDLE = {
       "ncsCategory": "NONE",
       "sciZone": "NONE",
       "fields": [
-        "软件工程"
+        "软件工程/系统软件/程序设计语言"
       ],
       "researchDirections": [
         "神经网络",
@@ -2439,7 +2439,7 @@ window.LAB_PAPERS_BUNDLE = {
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
       "fields": [
-        "网络安全"
+        "网络与信息安全"
       ],
       "researchDirections": [
         "网络安全"
@@ -2763,8 +2763,8 @@ window.LAB_PAPERS_BUNDLE = {
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
       "fields": [
-        "软件工程",
-        "网络安全",
+        "软件工程/系统软件/程序设计语言",
+        "网络与信息安全",
         "人工智能"
       ],
       "researchDirections": [
@@ -2989,13 +2989,11 @@ window.LAB_PAPERS_BUNDLE = {
     "网络与信息安全",
     "软件工程/系统软件/程序设计语言",
     "数据库/数据挖掘/内容检索",
+    "计算机科学理论",
     "计算机图形学与多媒体",
     "人工智能",
-    "交叉/综合/新兴",
-    "其他",
-    "医疗图像分割",
-    "网络安全",
-    "软件工程"
+    "人机交互与普适计算",
+    "交叉/综合/新兴"
   ],
   "directionTree": [
     {
@@ -3211,19 +3209,5 @@ window.LAB_PAPERS_BUNDLE = {
     "SCI1",
     "SCI2",
     "SCI3"
-  ],
-  "ccfFieldAbbr": {
-    "计算机体系结构/并行与分布计算/存储系统": "体系结构",
-    "计算机网络": "计算机网络",
-    "网络与信息安全": "网络安全",
-    "软件工程/系统软件/程序设计语言": "软件工程",
-    "数据库/数据挖掘/内容检索": "数据库/挖掘",
-    "计算机图形学与多媒体": "图形学/多媒体",
-    "人工智能": "人工智能",
-    "交叉/综合/新兴": "交叉/新兴",
-    "其他": "其他",
-    "医疗图像分割": "医疗图像分割",
-    "网络安全": "网络安全",
-    "软件工程": "软件工程"
-  }
+  ]
 };

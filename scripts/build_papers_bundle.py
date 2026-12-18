@@ -35,19 +35,6 @@ KNOWN_SCI_ZONES = [
     "SCI3",
 ]
 
-CCF_FIELD_ABBR = {
-    "计算机体系结构/并行与分布计算/存储系统": "体系结构",
-    "计算机网络": "计算机网络",
-    "网络与信息安全": "网络安全",
-    "软件工程/系统软件/程序设计语言": "软件工程",
-    "数据库/数据挖掘/内容检索": "数据库/挖掘",
-    "计算机科学理论": "CS理论",
-    "计算机图形学与多媒体": "图形学/多媒体",
-    "人工智能": "人工智能",
-    "人机交互与普适计算": "人机交互",
-    "交叉/综合/新兴": "交叉/新兴",
-}
-
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -100,11 +87,9 @@ def build_direction_tree(nodes: list, directions: set[str]) -> list:
 
 
 def build_bundle(datas_dir: Path) -> dict:
-    paper_paths = sorted(datas_dir.glob("*.json"))
+    paper_paths = sorted(datas_dir.glob("*.json"), key=lambda path: path.name.casefold())
     papers = []
-    ccf_fields = []
     research_directions = set()
-    seen_fields = set()
 
     if not paper_paths:
         raise FileNotFoundError(f"No JSON files found in: {datas_dir}")
@@ -118,27 +103,17 @@ def build_bundle(datas_dir: Path) -> dict:
         validate_paper(paper, paper_path.name)
         papers.append(paper)
 
-        for field in paper.get("fields", []):
-            if field not in seen_fields:
-                seen_fields.add(field)
-                ccf_fields.append(field)
-
         directions_source = paper.get("researchDirections", paper.get("researchDirection"))
         research_directions.update(flatten_to_strings(directions_source))
 
-    ordered_fields = ordered_values(ccf_fields, KNOWN_CCF_FIELDS)
     direction_tree = json.loads(DIRECTIONS_FILE.read_text(encoding="utf-8"))
 
     return {
         "papers": papers,
-        "ccfFields": ordered_fields,
+        "ccfFields": KNOWN_CCF_FIELDS,
         "directionTree": build_direction_tree(direction_tree, research_directions),
         "ncsCategories": KNOWN_NCS_CATEGORIES,
         "sciZones": KNOWN_SCI_ZONES,
-        "ccfFieldAbbr": {
-            field: CCF_FIELD_ABBR.get(field, field)
-            for field in ordered_fields
-        },
     }
 
 
@@ -148,6 +123,16 @@ def validate_paper(paper: dict, file_name: str) -> None:
     for field_name in required_fields:
         if field_name not in paper:
             raise ValueError(f"{file_name} is missing required field: {field_name}")
+
+    fields = paper.get("fields", [])
+    if not isinstance(fields, list):
+        raise ValueError(f"{file_name} 的 fields 必须是研究领域数组")
+    for field in fields:
+        if field not in KNOWN_CCF_FIELDS:
+            raise ValueError(
+                f"{file_name} 的研究领域 {field!r} 不在 CCF 十个领域中。"
+                "请使用 CCF 领域全称，细分方向请填入 researchDirections。"
+            )
 
     ncs_category = str(paper["ncsCategory"]).strip()
     sci_zone = str(paper["sciZone"]).strip()
@@ -170,12 +155,6 @@ def validate_paper(paper: dict, file_name: str) -> None:
         raise ValueError(
             f"{file_name} is a conference paper and must use ncsCategory='NONE' and sciZone='NONE'"
         )
-
-
-def ordered_values(values: list[str], preferred_order: list[str]) -> list[str]:
-    preferred = [value for value in preferred_order if value in values]
-    remaining = sorted(value for value in values if value not in preferred_order)
-    return preferred + remaining
 
 
 def flatten_to_strings(value) -> list[str]:

@@ -484,12 +484,8 @@
               </div>
 
               <div class="choice-section field--full">
-                <div class="choice-section__title">研究领域（可多选）</div>
+                <div class="choice-section__title">研究领域（CCF 十大领域，可多选）</div>
                 <div id="fieldsChoices" class="choice-grid"></div>
-                <div class="field">
-                  <label for="extraFieldsInput">附加研究领域</label>
-                  <input id="extraFieldsInput" type="text" placeholder="多个请用英文逗号分隔，例如：其他, 多媒体系统" />
-                </div>
               </div>
 
               <div class="choice-section field--full">
@@ -611,7 +607,6 @@
           "人工智能",
           "人机交互与普适计算",
           "交叉/综合/新兴",
-          "其他",
         ];
 
         const RESEARCH_DIRECTION_OPTIONS = [
@@ -620,6 +615,7 @@
           "大模型推理与训练",
           "量子智能",
           "医学智能",
+          "医学图像分割",
           "脑机与生成式智能",
           "AI for Science",
           "模型推理",
@@ -669,7 +665,6 @@
           accepted: document.getElementById("acceptedInput"),
           fieldsChoices: document.getElementById("fieldsChoices"),
           directionsChoices: document.getElementById("directionsChoices"),
-          extraFields: document.getElementById("extraFieldsInput"),
           extraDirections: document.getElementById("extraDirectionsInput"),
           abstract: document.getElementById("abstractInput"),
           generateBtn: document.getElementById("generateBtn"),
@@ -835,7 +830,7 @@
           const year = String(elements.year.value || "").trim();
           const paperAlias = sanitizeIdentifier(elements.paperAlias.value.trim() || suggestPaperAlias(title));
           const id = venueCode && year && paperAlias ? venueCode + year + paperAlias : "";
-          const fields = collectCheckedValues("fields").concat(splitExtraValues(elements.extraFields.value));
+          const fields = collectCheckedValues("fields");
           const researchDirections = collectCheckedValues("directions").concat(splitExtraValues(elements.extraDirections.value));
 
           const jsonObject = {
