@@ -29,13 +29,6 @@ KNOWN_NCS_CATEGORIES = [
     "NCS_SUB",
 ]
 
-KNOWN_SCI_ZONES = [
-    "SCI1",
-    "SCI2",
-    "SCI3",
-    "SCI4",
-]
-
 RANK_FIELDS = ("caai", "cie", "cieEdition", "issn", "casZone", "casCategory",
                "xrZone", "xrCategory", "jcrQuartiles")
 
@@ -158,12 +151,11 @@ def build_bundle(datas_dir: Path, direction_tree: list | None = None) -> dict:
         "ccfFields": KNOWN_CCF_FIELDS,
         "directionTree": build_direction_tree(direction_tree, research_directions),
         "ncsCategories": KNOWN_NCS_CATEGORIES,
-        "sciZones": KNOWN_SCI_ZONES,
     }
 
 
 def validate_paper(paper: dict, file_name: str) -> None:
-    required_fields = ("id", "type", "ncsCategory", "sciZone")
+    required_fields = ("id", "type", "ncsCategory")
 
     for field_name in required_fields:
         if field_name not in paper:
@@ -181,7 +173,6 @@ def validate_paper(paper: dict, file_name: str) -> None:
             )
 
     ncs_category = str(paper["ncsCategory"]).strip()
-    sci_zone = str(paper["sciZone"]).strip()
 
     if ncs_category not in set(KNOWN_NCS_CATEGORIES + ["NONE"]):
         raise ValueError(
@@ -189,17 +180,11 @@ def validate_paper(paper: dict, file_name: str) -> None:
             f"Expected one of: {KNOWN_NCS_CATEGORIES + ['NONE']}"
         )
 
-    if sci_zone not in set(KNOWN_SCI_ZONES + ["NONE"]):
-        raise ValueError(
-            f"{file_name} has invalid sciZone: {paper['sciZone']!r}. "
-            f"Expected one of: {KNOWN_SCI_ZONES + ['NONE']}"
-        )
-
     paper_type = str(paper["type"]).strip()
 
-    if paper_type == "conference" and (ncs_category != "NONE" or sci_zone != "NONE"):
+    if paper_type == "conference" and ncs_category != "NONE":
         raise ValueError(
-            f"{file_name} is a conference paper and must use ncsCategory='NONE' and sciZone='NONE'"
+            f"{file_name} is a conference paper and must use ncsCategory='NONE'"
         )
 
 

@@ -27,7 +27,6 @@
     selectedCORE: "ALL",
     selectedTHCPL: "ALL",
     selectedNCS: "ALL",
-    selectedSCI: "ALL",
     selectedField: "ALL",
     selectedDirection: "ALL",
     selectedYear: "ALL",
@@ -70,13 +69,6 @@
       NCS: "chip--purple",
       NCS_SUB: "chip--indigo",
     },
-    sci: {
-      ALL: "chip--blue",
-      SCI1: "chip--teal",
-      SCI2: "chip--sky",
-      SCI3: "chip--slate",
-      SCI4: "chip--orange",
-    },
     field: "chip--blue",
     direction: "chip--indigo",
     year: "chip--blue",
@@ -105,12 +97,6 @@
     ncs: {
       NCS: "badge--ncs-main",
       NCS_SUB: "badge--ncs-sub",
-    },
-    sci: {
-      SCI1: "badge--sci-1",
-      SCI2: "badge--sci-2",
-      SCI3: "badge--sci-3",
-      SCI4: "badge--sci-4",
     },
   };
 
@@ -156,7 +142,7 @@
         paper.title, paper.authors, paper.venue, paper.abstract, paper.issn,
         paper.casCategory, paper.xrCategory, ...Object.keys(paper.jcrQuartiles),
         ...rankings.flatMap(({ key, name }) => rankValues(paper, key).map(value => name + " " + value)),
-        [...paper.directionLabels].join(" "), getNCSLabel(paper.ncsCategory), getSCILabel(paper.sciZone),
+        [...paper.directionLabels].join(" "), getNCSLabel(paper.ncsCategory),
       ].join("\n").toLowerCase();
       return paper;
     });
@@ -262,7 +248,6 @@
     state.selectedCORE = "ALL";
     state.selectedTHCPL = "ALL";
     state.selectedNCS = "ALL";
-    state.selectedSCI = "ALL";
     state.selectedField = "ALL";
     state.selectedDirection = "ALL";
     state.selectedYear = "ALL";
@@ -541,22 +526,6 @@
           },
         ),
       ),
-      createFilterRow(
-        "SCI 原标",
-        createOptionButtons(
-          ["ALL"].concat(dataset.sciZones),
-          "selectedSCI",
-          function (value) {
-            return value === "ALL" ? "全部" : getSCILabel(value);
-          },
-          function (value) {
-            return value === "ALL" ? papers.length : papers.filter(function (paper) { return paper.sciZone === value; }).length;
-          },
-          function (value) {
-            return CHIP_TONES.sci[value];
-          },
-        ),
-      ),
       ...rankings.map(({ key, name, options }) => createFilterRow(
         name + (options === tiers ? " 等级" : " 分区"),
         createOptionButtons(
@@ -743,10 +712,6 @@
       return false;
     }
 
-    if (state.selectedSCI !== "ALL" && paper.sciZone !== state.selectedSCI) {
-      return false;
-    }
-
     if (rankings.some(({ key }) => state[key] !== "ALL" && !rankValues(paper, key).includes(state[key]))) {
       return false;
     }
@@ -777,7 +742,6 @@
       state.selectedCORE !== "ALL" ||
       state.selectedTHCPL !== "ALL" ||
       state.selectedNCS !== "ALL" ||
-      state.selectedSCI !== "ALL" ||
       state.selectedField !== "ALL" ||
       state.selectedDirection !== "ALL" ||
       state.selectedYear !== "ALL" ||
@@ -804,10 +768,6 @@
 
     if (state.selectedNCS !== "ALL") {
       parts.push(getNCSLabel(state.selectedNCS));
-    }
-
-    if (state.selectedSCI !== "ALL") {
-      parts.push(getSCILabel(state.selectedSCI) + "（原标）");
     }
 
     for (const { key, name } of rankings) {
@@ -872,10 +832,6 @@
 
     if (paper.type === "journal" && paper.ncsCategory !== "NONE") {
       badges.push(renderBadge(getNCSLabel(paper.ncsCategory), BADGE_CLASSES.ncs[paper.ncsCategory] || "badge--soft"));
-    }
-
-    if (paper.type === "journal" && paper.sciZone !== "NONE") {
-      badges.push(renderBadge(getSCILabel(paper.sciZone) + "（原标）", BADGE_CLASSES.sci[paper.sciZone] || "badge--soft"));
     }
 
     badges.push(renderBadge(paper.type === "journal" ? "期刊" : "会议", "badge--muted"));
@@ -997,7 +953,6 @@
       core: normalizeRank(paper.core, "N"),
       thcpl: normalizeRank(paper.thcpl, "N"),
       ncsCategory: normalizeJournalTag(paper.ncsCategory, ["NCS", "NCS_SUB"], "NONE"),
-      sciZone: normalizeJournalTag(paper.sciZone, dataset.sciZones, "NONE"),
       caai: paper.caai || "N",
       cie: paper.cie || "N",
       cieEdition: paper.cieEdition || "",
@@ -1055,10 +1010,6 @@
     }
 
     return "";
-  }
-
-  function getSCILabel(value) {
-    return dataset.sciZones.includes(value) ? "SCI " + value.slice(3) + "区" : "";
   }
 
   function renderFatalState(error) {

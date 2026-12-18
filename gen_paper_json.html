@@ -500,19 +500,7 @@
                     <option value="NCS">NCS</option>
                     <option value="NCS_SUB">NCS子刊</option>
                   </select>
-                  <div class="field__hint">仅期刊使用，会议论文会自动固定为 `NONE`。</div>
-                </div>
-
-                <div class="field">
-                  <label for="sciZoneSelect">SCI 分区（原始标注）</label>
-                  <select id="sciZoneSelect" name="sciZone">
-                    <option value="NONE">NONE</option>
-                    <option value="SCI1">SCI 1区</option>
-                    <option value="SCI2">SCI 2区</option>
-                    <option value="SCI3">SCI 3区</option>
-                    <option value="SCI4">SCI 4区</option>
-                  </select>
-                  <div class="field__hint">仅期刊使用，会议论文会自动固定为 `NONE`。</div>
+                  <div class="field__hint">仅期刊使用，会议论文会自动固定为 NONE。</div>
                 </div>
               </div>
 
@@ -722,7 +710,6 @@
           core: document.getElementById("coreSelect"),
           thcpl: document.getElementById("thcplSelect"),
           ncsCategory: document.getElementById("ncsCategorySelect"),
-          sciZone: document.getElementById("sciZoneSelect"),
         };
 
         const rankInputs = {
@@ -966,11 +953,9 @@
           document.getElementById("journalRanks").hidden = !isJournal;
           document.getElementById("issnField").hidden = !isJournal;
           elements.ncsCategory.disabled = !isJournal;
-          elements.sciZone.disabled = !isJournal;
 
           if (!isJournal) {
             elements.ncsCategory.value = "NONE";
-            elements.sciZone.value = "NONE";
           }
         }
 
@@ -1032,7 +1017,6 @@
             type: elements.type.value,
             accepted: elements.accepted.checked,
             ncsCategory: elements.type.value === "journal" ? elements.ncsCategory.value : "NONE",
-            sciZone: elements.type.value === "journal" ? elements.sciZone.value : "NONE",
             ...collectRanks(elements.type.value === "journal"),
             fields: uniqueValues(fields),
             researchDirections: uniqueValues(researchDirections),
