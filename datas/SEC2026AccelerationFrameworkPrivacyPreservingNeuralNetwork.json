@@ -11,6 +11,11 @@
   "accepted": true,
   "ncsCategory": "NONE",
   "sciZone": "NONE",
+  "caai": "N",
+  "cie": "N",
+  "casZone": "NONE",
+  "xrZone": "NONE",
+  "jcrQuartiles": {},
   "fields": [
     "计算机体系结构/并行与分布计算/存储系统",
     "人工智能",

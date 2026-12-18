@@ -11,6 +11,19 @@
   "accepted": true,
   "ncsCategory": "NONE",
   "sciZone": "SCI1",
+  "caai": "N",
+  "cie": "N",
+  "casZone": "3区",
+  "xrZone": "3区",
+  "jcrQuartiles": {
+    "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "Q1",
+    "COMPUTER SCIENCE, THEORY & METHODS": "Q1",
+    "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q1",
+    "TELECOMMUNICATIONS": "Q2"
+  },
+  "issn": "1063-6692",
+  "casCategory": "计算机科学",
+  "xrCategory": "计算机科学",
   "fields": [
     "计算机网络",
     "网络与信息安全"

@@ -11,6 +11,17 @@
   "accepted": true,
   "ncsCategory": "NONE",
   "sciZone": "SCI3",
+  "caai": "N",
+  "cie": "T2",
+  "casZone": "3区",
+  "xrZone": "3区",
+  "jcrQuartiles": {
+    "PHYSICS, MULTIDISCIPLINARY": "Q3"
+  },
+  "cieEdition": "2026",
+  "issn": "1000-3290",
+  "casCategory": "物理与天体物理",
+  "xrCategory": "物理与天体物理",
   "fields": [
     "交叉/综合/新兴"
   ],

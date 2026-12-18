@@ -11,6 +11,19 @@
   "accepted": true,
   "ncsCategory": "NONE",
   "sciZone": "SCI1",
+  "caai": "T2",
+  "cie": "T1",
+  "casZone": "2区",
+  "xrZone": "2区",
+  "jcrQuartiles": {
+    "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "Q1",
+    "COMPUTER SCIENCE, INFORMATION SYSTEMS": "Q1",
+    "COMPUTER SCIENCE, SOFTWARE ENGINEERING": "Q1"
+  },
+  "cieEdition": "2026",
+  "issn": "1545-5971",
+  "casCategory": "计算机科学",
+  "xrCategory": "计算机科学",
   "fields": [
     "网络与信息安全"
   ],

@@ -11,6 +11,11 @@
     "accepted": true,
     "ncsCategory": "NONE",
     "sciZone": "NONE",
+    "caai": "T3",
+    "cie": "N",
+    "casZone": "NONE",
+    "xrZone": "NONE",
+    "jcrQuartiles": {},
     "fields": [
         "人工智能",
         "交叉/综合/新兴"

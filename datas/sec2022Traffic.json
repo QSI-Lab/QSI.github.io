@@ -11,6 +11,13 @@
   "accepted": true,
   "ncsCategory": "NONE",
   "sciZone": "NONE",
+  "caai": "N",
+  "cie": "T2",
+  "casZone": "NONE",
+  "xrZone": "NONE",
+  "jcrQuartiles": {},
+  "cieEdition": "2026",
+  "issn": "2096-109X",
   "fields": [
     "网络与信息安全"
   ],

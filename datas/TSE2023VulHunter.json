@@ -11,6 +11,18 @@
   "accepted": true,
   "ncsCategory": "NONE",
   "sciZone": "SCI1",
+  "caai": "N",
+  "cie": "T1",
+  "casZone": "1区",
+  "xrZone": "2区",
+  "jcrQuartiles": {
+    "COMPUTER SCIENCE, SOFTWARE ENGINEERING": "Q1",
+    "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q1"
+  },
+  "cieEdition": "2022",
+  "issn": "0098-5589",
+  "casCategory": "计算机科学",
+  "xrCategory": "计算机科学",
   "fields": [
     "软件工程/系统软件/程序设计语言",
     "网络与信息安全",

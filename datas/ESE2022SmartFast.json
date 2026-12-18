@@ -11,6 +11,17 @@
   "accepted": true,
   "ncsCategory": "NONE",
   "sciZone": "SCI1",
+  "caai": "N",
+  "cie": "T2",
+  "casZone": "2区",
+  "xrZone": "3区",
+  "jcrQuartiles": {
+    "COMPUTER SCIENCE, SOFTWARE ENGINEERING": "Q2"
+  },
+  "cieEdition": "2022",
+  "issn": "1382-3256",
+  "casCategory": "计算机科学",
+  "xrCategory": "计算机科学",
   "fields": [
     "软件工程/系统软件/程序设计语言",
     "网络与信息安全"

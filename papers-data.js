@@ -13,6 +13,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能"
       ],
@@ -35,6 +40,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能"
       ],
@@ -57,6 +67,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能"
       ],
@@ -81,6 +96,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": false,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能"
       ],
@@ -105,6 +125,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能"
       ],
@@ -129,6 +154,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能"
       ],
@@ -153,6 +183,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "网络与信息安全"
       ],
@@ -177,6 +212,16 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI3",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "2区",
+      "xrZone": "2区",
+      "jcrQuartiles": {
+        "POLYMER SCIENCE": "Q4"
+      },
+      "issn": "1000-3304",
+      "casCategory": "化学",
+      "xrCategory": "化学",
       "fields": [
         "交叉/综合/新兴"
       ],
@@ -199,6 +244,17 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI3",
+      "caai": "N",
+      "cie": "T2",
+      "casZone": "3区",
+      "xrZone": "3区",
+      "jcrQuartiles": {
+        "PHYSICS, MULTIDISCIPLINARY": "Q3"
+      },
+      "cieEdition": "2026",
+      "issn": "1000-3290",
+      "casCategory": "物理与天体物理",
+      "xrCategory": "物理与天体物理",
       "fields": [
         "交叉/综合/新兴"
       ],
@@ -222,6 +278,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": false,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能"
       ],
@@ -245,6 +306,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": false,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "网络与信息安全"
       ],
@@ -269,6 +335,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": false,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能"
       ],
@@ -291,6 +362,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": false,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能"
       ],
@@ -314,6 +390,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": false,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能"
       ],
@@ -338,6 +419,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": false,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能"
       ],
@@ -361,6 +447,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": false,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能"
       ],
@@ -384,6 +475,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": false,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能"
       ],
@@ -408,6 +504,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": false,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能"
       ],
@@ -433,6 +534,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "软件工程/系统软件/程序设计语言",
         "交叉/综合/新兴"
@@ -457,6 +563,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "软件工程/系统软件/程序设计语言",
         "人工智能"
@@ -481,6 +592,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "软件工程/系统软件/程序设计语言"
       ],
@@ -503,6 +619,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T2",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能",
         "交叉/综合/新兴"
@@ -527,6 +648,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "网络与信息安全",
         "人工智能"
@@ -550,6 +676,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "软件工程/系统软件/程序设计语言",
         "网络与信息安全"
@@ -575,6 +706,16 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NCS_SUB",
       "sciZone": "SCI1",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "1区",
+      "xrZone": "1区",
+      "jcrQuartiles": {
+        "PHYSICS, MULTIDISCIPLINARY": "Q1"
+      },
+      "issn": "2399-3650",
+      "casCategory": "物理与天体物理",
+      "xrCategory": "物理与天体物理",
       "fields": [
         "交叉/综合/新兴",
         "计算机体系结构/并行与分布计算/存储系统"
@@ -601,6 +742,20 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "N",
+      "cie": "T2",
+      "casZone": "3区",
+      "xrZone": "3区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "Q2",
+        "COMPUTER SCIENCE, INFORMATION SYSTEMS": "Q2",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q2",
+        "TELECOMMUNICATIONS": "Q2"
+      },
+      "cieEdition": "2022/2026",
+      "issn": "1389-1286",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "计算机网络",
         "网络与信息安全",
@@ -627,6 +782,17 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "N",
+      "cie": "T2",
+      "casZone": "2区",
+      "xrZone": "2区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, INFORMATION SYSTEMS": "Q1"
+      },
+      "cieEdition": "2026",
+      "issn": "0167-4048",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "网络与信息安全"
       ],
@@ -650,6 +816,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "网络与信息安全",
         "人工智能"
@@ -675,6 +846,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机体系结构/并行与分布计算/存储系统"
       ],
@@ -699,6 +875,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机体系结构/并行与分布计算/存储系统"
       ],
@@ -723,6 +904,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T2",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "数据库/数据挖掘/内容检索",
         "网络与信息安全"
@@ -747,6 +933,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "交叉/综合/新兴",
         "计算机体系结构/并行与分布计算/存储系统"
@@ -771,6 +962,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能",
         "交叉/综合/新兴"
@@ -795,6 +991,17 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "N",
+      "cie": "T2",
+      "casZone": "2区",
+      "xrZone": "3区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, SOFTWARE ENGINEERING": "Q2"
+      },
+      "cieEdition": "2022",
+      "issn": "1382-3256",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "软件工程/系统软件/程序设计语言",
         "网络与信息安全"
@@ -820,6 +1027,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "软件工程/系统软件/程序设计语言",
         "网络与信息安全"
@@ -845,6 +1057,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "软件工程/系统软件/程序设计语言",
         "网络与信息安全",
@@ -871,6 +1088,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "网络与信息安全"
       ],
@@ -894,6 +1116,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机网络",
         "计算机体系结构/并行与分布计算/存储系统"
@@ -919,6 +1146,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": false,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能"
       ],
@@ -943,6 +1175,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": false,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能"
       ],
@@ -965,6 +1202,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": false,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能"
       ],
@@ -987,6 +1229,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T2",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机图形学与多媒体",
         "人工智能"
@@ -1010,6 +1257,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": false,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能"
       ],
@@ -1033,6 +1285,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "软件工程/系统软件/程序设计语言"
       ],
@@ -1056,6 +1313,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "软件工程/系统软件/程序设计语言",
         "人工智能"
@@ -1080,6 +1342,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "软件工程/系统软件/程序设计语言",
         "网络与信息安全"
@@ -1104,6 +1371,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "交叉/综合/新兴",
         "计算机体系结构/并行与分布计算/存储系统"
@@ -1129,6 +1401,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能",
         "交叉/综合/新兴"
@@ -1154,6 +1431,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能",
         "交叉/综合/新兴"
@@ -1177,6 +1459,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机网络"
       ],
@@ -1201,6 +1488,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机网络",
         "网络与信息安全"
@@ -1226,6 +1518,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机网络"
       ],
@@ -1248,6 +1545,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机网络"
       ],
@@ -1271,6 +1573,17 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "N",
+      "cie": "T2",
+      "casZone": "2区",
+      "xrZone": "1区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, INFORMATION SYSTEMS": "Q1"
+      },
+      "cieEdition": "2026",
+      "issn": "0020-0255",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "数据库/数据挖掘/内容检索"
       ],
@@ -1294,6 +1607,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "软件工程/系统软件/程序设计语言"
       ],
@@ -1317,6 +1635,18 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "N",
+      "cie": "T1",
+      "casZone": "1区",
+      "xrZone": "1区",
+      "jcrQuartiles": {
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q1",
+        "TELECOMMUNICATIONS": "Q1"
+      },
+      "cieEdition": "2026",
+      "issn": "0733-8716",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "计算机网络",
         "网络与信息安全"
@@ -1341,6 +1671,18 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI2",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "2区",
+      "xrZone": "2区",
+      "jcrQuartiles": {
+        "CHEMISTRY, MULTIDISCIPLINARY": "Q2",
+        "CHEMISTRY, PHYSICAL": "Q2",
+        "MATERIALS SCIENCE, MULTIDISCIPLINARY": "Q2"
+      },
+      "issn": "0743-7463",
+      "casCategory": "化学",
+      "xrCategory": "化学",
       "fields": [
         "交叉/综合/新兴"
       ],
@@ -1363,6 +1705,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T2",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能",
         "交叉/综合/新兴"
@@ -1388,6 +1735,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机图形学与多媒体",
         "交叉/综合/新兴"
@@ -1411,6 +1763,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机图形学与多媒体",
         "网络与信息安全"
@@ -1434,6 +1791,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机图形学与多媒体"
       ],
@@ -1457,6 +1819,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机网络"
       ],
@@ -1479,6 +1846,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机网络"
       ],
@@ -1503,6 +1875,16 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NCS_SUB",
       "sciZone": "SCI1",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "1区",
+      "xrZone": "1区",
+      "jcrQuartiles": {
+        "MULTIDISCIPLINARY SCIENCES": "Q1"
+      },
+      "issn": "2041-1723",
+      "casCategory": "综合性期刊",
+      "xrCategory": "综合性期刊",
       "fields": [
         "交叉/综合/新兴",
         "计算机体系结构/并行与分布计算/存储系统"
@@ -1528,6 +1910,16 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NCS_SUB",
       "sciZone": "SCI1",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "1区",
+      "xrZone": "1区",
+      "jcrQuartiles": {
+        "MULTIDISCIPLINARY SCIENCES": "Q1"
+      },
+      "issn": "2041-1723",
+      "casCategory": "综合性期刊",
+      "xrCategory": "综合性期刊",
       "fields": [
         "交叉/综合/新兴",
         "计算机体系结构/并行与分布计算/存储系统"
@@ -1553,6 +1945,16 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NCS_SUB",
       "sciZone": "SCI1",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "1区",
+      "xrZone": "1区",
+      "jcrQuartiles": {
+        "MULTIDISCIPLINARY SCIENCES": "Q1"
+      },
+      "issn": "2041-1723",
+      "casCategory": "综合性期刊",
+      "xrCategory": "综合性期刊",
       "fields": [
         "交叉/综合/新兴",
         "计算机体系结构/并行与分布计算/存储系统"
@@ -1578,6 +1980,16 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NCS_SUB",
       "sciZone": "SCI1",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "1区",
+      "xrZone": "1区",
+      "jcrQuartiles": {
+        "MULTIDISCIPLINARY SCIENCES": "Q1"
+      },
+      "issn": "2041-1723",
+      "casCategory": "综合性期刊",
+      "xrCategory": "综合性期刊",
       "fields": [
         "交叉/综合/新兴",
         "计算机体系结构/并行与分布计算/存储系统"
@@ -1602,6 +2014,16 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NCS_SUB",
       "sciZone": "SCI1",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "1区",
+      "xrZone": "1区",
+      "jcrQuartiles": {
+        "MULTIDISCIPLINARY SCIENCES": "Q1"
+      },
+      "issn": "2041-1723",
+      "casCategory": "综合性期刊",
+      "xrCategory": "综合性期刊",
       "fields": [
         "交叉/综合/新兴",
         "计算机体系结构/并行与分布计算/存储系统"
@@ -1627,6 +2049,16 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NCS_SUB",
       "sciZone": "SCI1",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "1区",
+      "xrZone": "1区",
+      "jcrQuartiles": {
+        "PHYSICS, MULTIDISCIPLINARY": "Q1"
+      },
+      "issn": "1745-2473",
+      "casCategory": "物理与天体物理",
+      "xrCategory": "物理与天体物理",
       "fields": [
         "交叉/综合/新兴",
         "计算机体系结构/并行与分布计算/存储系统"
@@ -1651,6 +2083,16 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NCS",
       "sciZone": "SCI1",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "1区",
+      "xrZone": "1区",
+      "jcrQuartiles": {
+        "MULTIDISCIPLINARY SCIENCES": "Q1"
+      },
+      "issn": "0028-0836",
+      "casCategory": "综合性期刊",
+      "xrCategory": "综合性期刊",
       "fields": [
         "交叉/综合/新兴",
         "计算机体系结构/并行与分布计算/存储系统"
@@ -1676,6 +2118,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "网络与信息安全"
       ],
@@ -1701,6 +2148,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能",
         "交叉/综合/新兴"
@@ -1725,6 +2177,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能",
         "交叉/综合/新兴"
@@ -1750,6 +2207,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能",
         "交叉/综合/新兴"
@@ -1775,6 +2237,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": false,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能",
         "网络与信息安全"
@@ -1800,6 +2267,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能"
       ],
@@ -1822,6 +2294,19 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NCS_SUB",
       "sciZone": "SCI1",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "1区",
+      "xrZone": "1区",
+      "jcrQuartiles": {
+        "PHYSICS, APPLIED": "Q1",
+        "PHYSICS, ATOMIC, MOLECULAR & CHEMICAL": "Q1",
+        "PHYSICS, CONDENSED MATTER": "Q1",
+        "QUANTUM SCIENCE & TECHNOLOGY": "Q1"
+      },
+      "issn": "2056-6387",
+      "casCategory": "物理与天体物理",
+      "xrCategory": "物理与天体物理",
       "fields": [
         "交叉/综合/新兴",
         "计算机体系结构/并行与分布计算/存储系统"
@@ -1847,6 +2332,19 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NCS_SUB",
       "sciZone": "SCI1",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "1区",
+      "xrZone": "1区",
+      "jcrQuartiles": {
+        "PHYSICS, APPLIED": "Q1",
+        "PHYSICS, ATOMIC, MOLECULAR & CHEMICAL": "Q1",
+        "PHYSICS, CONDENSED MATTER": "Q1",
+        "QUANTUM SCIENCE & TECHNOLOGY": "Q1"
+      },
+      "issn": "2056-6387",
+      "casCategory": "物理与天体物理",
+      "xrCategory": "物理与天体物理",
       "fields": [
         "交叉/综合/新兴",
         "计算机体系结构/并行与分布计算/存储系统"
@@ -1872,6 +2370,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机网络"
       ],
@@ -1894,6 +2397,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机网络"
       ],
@@ -1916,6 +2424,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能"
       ],
@@ -1939,6 +2452,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机网络",
         "网络与信息安全",
@@ -1965,6 +2483,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机网络",
         "网络与信息安全"
@@ -1988,6 +2511,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机体系结构/并行与分布计算/存储系统"
       ],
@@ -2010,6 +2538,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机体系结构/并行与分布计算/存储系统"
       ],
@@ -2033,6 +2566,13 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "T2",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
+      "cieEdition": "2026",
+      "issn": "2096-109X",
       "fields": [
         "网络与信息安全"
       ],
@@ -2057,6 +2597,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机体系结构/并行与分布计算/存储系统",
         "人工智能",
@@ -2082,6 +2627,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机网络",
         "网络与信息安全"
@@ -2106,6 +2656,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机网络",
         "网络与信息安全",
@@ -2131,6 +2686,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "数据库/数据挖掘/内容检索",
         "人工智能"
@@ -2155,6 +2715,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "数据库/数据挖掘/内容检索"
       ],
@@ -2179,6 +2744,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "数据库/数据挖掘/内容检索"
       ],
@@ -2203,6 +2773,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "数据库/数据挖掘/内容检索"
       ],
@@ -2227,6 +2802,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "数据库/数据挖掘/内容检索"
       ],
@@ -2251,6 +2831,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T3",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "人工智能",
         "交叉/综合/新兴"
@@ -2276,6 +2861,13 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "T1",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
+      "cieEdition": "2022",
+      "issn": "1000-9825",
       "fields": [
         "计算机体系结构/并行与分布计算/存储系统",
         "软件工程/系统软件/程序设计语言"
@@ -2300,6 +2892,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "软件工程/系统软件/程序设计语言"
       ],
@@ -2324,6 +2921,19 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "N",
+      "cie": "T1",
+      "casZone": "3区",
+      "xrZone": "3区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "Q2",
+        "COMPUTER SCIENCE, INTERDISCIPLINARY APPLICATIONS": "Q2",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q2"
+      },
+      "cieEdition": "2026",
+      "issn": "0278-0070",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "计算机体系结构/并行与分布计算/存储系统",
         "人工智能"
@@ -2348,6 +2958,19 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "N",
+      "cie": "T1",
+      "casZone": "3区",
+      "xrZone": "3区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "Q2",
+        "COMPUTER SCIENCE, INTERDISCIPLINARY APPLICATIONS": "Q2",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q2"
+      },
+      "cieEdition": "2026",
+      "issn": "0278-0070",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "网络与信息安全",
         "计算机体系结构/并行与分布计算/存储系统"
@@ -2372,6 +2995,19 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "T1",
+      "casZone": "3区",
+      "xrZone": "3区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "Q2",
+        "COMPUTER SCIENCE, INTERDISCIPLINARY APPLICATIONS": "Q2",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q2"
+      },
+      "cieEdition": "2026",
+      "issn": "0278-0070",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "计算机网络",
         "网络与信息安全"
@@ -2396,6 +3032,19 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "T1",
+      "casZone": "3区",
+      "xrZone": "3区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "Q2",
+        "COMPUTER SCIENCE, INTERDISCIPLINARY APPLICATIONS": "Q2",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q2"
+      },
+      "cieEdition": "2026",
+      "issn": "0278-0070",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "计算机体系结构/并行与分布计算/存储系统"
       ],
@@ -2418,6 +3067,19 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "T2",
+      "cie": "T1",
+      "casZone": "2区",
+      "xrZone": "2区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "Q1",
+        "COMPUTER SCIENCE, INFORMATION SYSTEMS": "Q1",
+        "COMPUTER SCIENCE, SOFTWARE ENGINEERING": "Q1"
+      },
+      "cieEdition": "2026",
+      "issn": "1545-5971",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "网络与信息安全",
         "计算机网络"
@@ -2443,6 +3105,19 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "T2",
+      "cie": "T1",
+      "casZone": "2区",
+      "xrZone": "2区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "Q1",
+        "COMPUTER SCIENCE, INFORMATION SYSTEMS": "Q1",
+        "COMPUTER SCIENCE, SOFTWARE ENGINEERING": "Q1"
+      },
+      "cieEdition": "2026",
+      "issn": "1545-5971",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "网络与信息安全",
         "人工智能"
@@ -2468,6 +3143,19 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "T2",
+      "cie": "T1",
+      "casZone": "2区",
+      "xrZone": "2区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "Q1",
+        "COMPUTER SCIENCE, INFORMATION SYSTEMS": "Q1",
+        "COMPUTER SCIENCE, SOFTWARE ENGINEERING": "Q1"
+      },
+      "cieEdition": "2026",
+      "issn": "1545-5971",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "计算机网络",
         "网络与信息安全"
@@ -2492,6 +3180,19 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "T2",
+      "cie": "T1",
+      "casZone": "2区",
+      "xrZone": "2区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "Q1",
+        "COMPUTER SCIENCE, INFORMATION SYSTEMS": "Q1",
+        "COMPUTER SCIENCE, SOFTWARE ENGINEERING": "Q1"
+      },
+      "cieEdition": "2026",
+      "issn": "1545-5971",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "网络与信息安全"
       ],
@@ -2514,6 +3215,19 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "T2",
+      "cie": "T1",
+      "casZone": "2区",
+      "xrZone": "2区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "Q1",
+        "COMPUTER SCIENCE, INFORMATION SYSTEMS": "Q1",
+        "COMPUTER SCIENCE, SOFTWARE ENGINEERING": "Q1"
+      },
+      "cieEdition": "2026",
+      "issn": "1545-5971",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "网络与信息安全",
         "计算机网络"
@@ -2538,6 +3252,18 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "T1",
+      "cie": "T1",
+      "casZone": "1区",
+      "xrZone": "1区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, THEORY & METHODS": "Q1",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q1"
+      },
+      "cieEdition": "2026",
+      "issn": "1556-6013",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "网络与信息安全"
       ],
@@ -2560,6 +3286,18 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "T1",
+      "cie": "T1",
+      "casZone": "1区",
+      "xrZone": "1区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, THEORY & METHODS": "Q1",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q1"
+      },
+      "cieEdition": "2026",
+      "issn": "1556-6013",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "网络与信息安全",
         "软件工程/系统软件/程序设计语言"
@@ -2586,6 +3324,18 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "T1",
+      "cie": "T1",
+      "casZone": "1区",
+      "xrZone": "1区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, THEORY & METHODS": "Q1",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q1"
+      },
+      "cieEdition": "2026",
+      "issn": "1556-6013",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "网络与信息安全"
       ],
@@ -2611,6 +3361,18 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "T1",
+      "cie": "T1",
+      "casZone": "1区",
+      "xrZone": "1区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, THEORY & METHODS": "Q1",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q1"
+      },
+      "cieEdition": "2026",
+      "issn": "1556-6013",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "网络与信息安全"
       ],
@@ -2635,6 +3397,18 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "T1",
+      "cie": "T1",
+      "casZone": "1区",
+      "xrZone": "1区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, THEORY & METHODS": "Q1",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q1"
+      },
+      "cieEdition": "2026",
+      "issn": "1556-6013",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "网络与信息安全"
       ],
@@ -2657,6 +3431,19 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI2",
+      "caai": "N",
+      "cie": "T3",
+      "casZone": "4区",
+      "xrZone": "3区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "Q2",
+        "COMPUTER SCIENCE, THEORY & METHODS": "Q2",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q2"
+      },
+      "cieEdition": "2022",
+      "issn": "0920-8542",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "计算机体系结构/并行与分布计算/存储系统"
       ],
@@ -2679,6 +3466,18 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "N",
+      "cie": "T1",
+      "casZone": "1区",
+      "xrZone": "2区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, INFORMATION SYSTEMS": "Q1",
+        "TELECOMMUNICATIONS": "Q1"
+      },
+      "cieEdition": "2026",
+      "issn": "1536-1233",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "网络与信息安全",
         "计算机网络"
@@ -2704,6 +3503,19 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "3区",
+      "xrZone": "3区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "Q1",
+        "COMPUTER SCIENCE, THEORY & METHODS": "Q1",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q1",
+        "TELECOMMUNICATIONS": "Q2"
+      },
+      "issn": "1063-6692",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "计算机网络",
         "网络与信息安全"
@@ -2729,6 +3541,18 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "3区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "N/A",
+        "COMPUTER SCIENCE, THEORY & METHODS": "N/A",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "N/A",
+        "TELECOMMUNICATIONS": "N/A"
+      },
+      "issn": "2998-4157",
+      "xrCategory": "计算机科学",
       "fields": [
         "计算机网络"
       ],
@@ -2753,6 +3577,18 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "3区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "N/A",
+        "COMPUTER SCIENCE, THEORY & METHODS": "N/A",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "N/A",
+        "TELECOMMUNICATIONS": "N/A"
+      },
+      "issn": "2998-4157",
+      "xrCategory": "计算机科学",
       "fields": [
         "计算机网络",
         "网络与信息安全"
@@ -2778,6 +3614,18 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "3区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "N/A",
+        "COMPUTER SCIENCE, THEORY & METHODS": "N/A",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "N/A",
+        "TELECOMMUNICATIONS": "N/A"
+      },
+      "issn": "2998-4157",
+      "xrCategory": "计算机科学",
       "fields": [
         "计算机网络",
         "网络与信息安全"
@@ -2802,6 +3650,18 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "N",
+      "cie": "T1",
+      "casZone": "2区",
+      "xrZone": "2区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, THEORY & METHODS": "Q1",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q1"
+      },
+      "cieEdition": "2022",
+      "issn": "1045-9219",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "计算机体系结构/并行与分布计算/存储系统"
       ],
@@ -2825,6 +3685,18 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "SCI1",
+      "caai": "N",
+      "cie": "T1",
+      "casZone": "1区",
+      "xrZone": "2区",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, SOFTWARE ENGINEERING": "Q1",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q1"
+      },
+      "cieEdition": "2022",
+      "issn": "0098-5589",
+      "casCategory": "计算机科学",
+      "xrCategory": "计算机科学",
       "fields": [
         "软件工程/系统软件/程序设计语言",
         "网络与信息安全",
@@ -2851,6 +3723,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "网络与信息安全"
       ],
@@ -2875,6 +3752,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "数据库/数据挖掘/内容检索"
       ],
@@ -2897,6 +3779,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "交叉/综合/新兴"
       ],
@@ -2919,6 +3806,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "N",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "交叉/综合/新兴"
       ],
@@ -2942,6 +3834,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "计算机网络",
         "人工智能",
@@ -2968,6 +3865,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "交叉/综合/新兴"
       ],
@@ -2991,6 +3893,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "交叉/综合/新兴"
       ],
@@ -3015,6 +3922,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "交叉/综合/新兴"
       ],
@@ -3038,6 +3950,11 @@ window.LAB_PAPERS_BUNDLE = {
       "accepted": true,
       "ncsCategory": "NONE",
       "sciZone": "NONE",
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
       "fields": [
         "交叉/综合/新兴"
       ],
@@ -3540,6 +4457,7 @@ window.LAB_PAPERS_BUNDLE = {
   "sciZones": [
     "SCI1",
     "SCI2",
-    "SCI3"
+    "SCI3",
+    "SCI4"
   ]
 };

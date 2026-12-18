@@ -11,6 +11,11 @@
   "accepted": true,
   "ncsCategory": "NONE",
   "sciZone": "NONE",
+  "caai": "T2",
+  "cie": "N",
+  "casZone": "NONE",
+  "xrZone": "NONE",
+  "jcrQuartiles": {},
   "fields": [
     "计算机图形学与多媒体",
     "人工智能"

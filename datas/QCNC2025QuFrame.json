@@ -11,6 +11,11 @@
   "accepted": true,
   "ncsCategory": "NONE",
   "sciZone": "NONE",
+  "caai": "N",
+  "cie": "N",
+  "casZone": "NONE",
+  "xrZone": "NONE",
+  "jcrQuartiles": {},
   "fields": [
     "人工智能"
   ],

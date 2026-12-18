@@ -11,6 +11,11 @@
     "accepted": false,
     "ncsCategory": "NONE",
     "sciZone": "NONE",
+    "caai": "T1",
+    "cie": "N",
+    "casZone": "NONE",
+    "xrZone": "NONE",
+    "jcrQuartiles": {},
     "fields": [
         "人工智能",
         "网络与信息安全"

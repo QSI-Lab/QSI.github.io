@@ -11,6 +11,18 @@
   "accepted": true,
   "ncsCategory": "NONE",
   "sciZone": "SCI1",
+  "caai": "N",
+  "cie": "T1",
+  "casZone": "1区",
+  "xrZone": "1区",
+  "jcrQuartiles": {
+    "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q1",
+    "TELECOMMUNICATIONS": "Q1"
+  },
+  "cieEdition": "2026",
+  "issn": "0733-8716",
+  "casCategory": "计算机科学",
+  "xrCategory": "计算机科学",
   "fields": [
     "计算机网络",
     "网络与信息安全"

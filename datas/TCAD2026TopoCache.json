@@ -11,6 +11,19 @@
   "accepted": true,
   "ncsCategory": "NONE",
   "sciZone": "NONE",
+  "caai": "N",
+  "cie": "T1",
+  "casZone": "3区",
+  "xrZone": "3区",
+  "jcrQuartiles": {
+    "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "Q2",
+    "COMPUTER SCIENCE, INTERDISCIPLINARY APPLICATIONS": "Q2",
+    "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q2"
+  },
+  "cieEdition": "2026",
+  "issn": "0278-0070",
+  "casCategory": "计算机科学",
+  "xrCategory": "计算机科学",
   "fields": [
     "计算机体系结构/并行与分布计算/存储系统"
   ],

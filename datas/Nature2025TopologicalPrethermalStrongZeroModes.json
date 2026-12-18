@@ -11,6 +11,16 @@
   "accepted": true,
   "ncsCategory": "NCS",
   "sciZone": "SCI1",
+  "caai": "N",
+  "cie": "N",
+  "casZone": "1区",
+  "xrZone": "1区",
+  "jcrQuartiles": {
+    "MULTIDISCIPLINARY SCIENCES": "Q1"
+  },
+  "issn": "0028-0836",
+  "casCategory": "综合性期刊",
+  "xrCategory": "综合性期刊",
   "fields": [
     "交叉/综合/新兴",
     "计算机体系结构/并行与分布计算/存储系统"

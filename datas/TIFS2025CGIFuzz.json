@@ -11,6 +11,18 @@
   "accepted": true,
   "ncsCategory": "NONE",
   "sciZone": "SCI1",
+  "caai": "T1",
+  "cie": "T1",
+  "casZone": "1区",
+  "xrZone": "1区",
+  "jcrQuartiles": {
+    "COMPUTER SCIENCE, THEORY & METHODS": "Q1",
+    "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q1"
+  },
+  "cieEdition": "2026",
+  "issn": "1556-6013",
+  "casCategory": "计算机科学",
+  "xrCategory": "计算机科学",
   "fields": [
     "网络与信息安全",
     "软件工程/系统软件/程序设计语言"

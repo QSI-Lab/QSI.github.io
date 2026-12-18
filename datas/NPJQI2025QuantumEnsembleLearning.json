@@ -11,6 +11,19 @@
   "accepted": true,
   "ncsCategory": "NCS_SUB",
   "sciZone": "SCI1",
+  "caai": "N",
+  "cie": "N",
+  "casZone": "1区",
+  "xrZone": "1区",
+  "jcrQuartiles": {
+    "PHYSICS, APPLIED": "Q1",
+    "PHYSICS, ATOMIC, MOLECULAR & CHEMICAL": "Q1",
+    "PHYSICS, CONDENSED MATTER": "Q1",
+    "QUANTUM SCIENCE & TECHNOLOGY": "Q1"
+  },
+  "issn": "2056-6387",
+  "casCategory": "物理与天体物理",
+  "xrCategory": "物理与天体物理",
   "fields": [
     "交叉/综合/新兴",
     "计算机体系结构/并行与分布计算/存储系统"

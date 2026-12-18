@@ -206,7 +206,7 @@
         gap: 10px;
       }
 
-      .direction-options [hidden] {
+      .form-grid [hidden] {
         display: none;
       }
 
@@ -503,14 +503,69 @@
                 </div>
 
                 <div class="field">
-                  <label for="sciZoneSelect">SCI 分区</label>
+                  <label for="sciZoneSelect">SCI 分区（原始标注）</label>
                   <select id="sciZoneSelect" name="sciZone">
                     <option value="NONE">NONE</option>
                     <option value="SCI1">SCI 1区</option>
                     <option value="SCI2">SCI 2区</option>
                     <option value="SCI3">SCI 3区</option>
+                    <option value="SCI4">SCI 4区</option>
                   </select>
                   <div class="field__hint">仅期刊使用，会议论文会自动固定为 `NONE`。</div>
+                </div>
+              </div>
+
+              <div class="choice-section field--full">
+                <div class="choice-section__title">学会分级与期刊分区</div>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="caaiSelect">CAAI（2026 公示稿）</label>
+                    <select id="caaiSelect">
+                      <option value="N">未匹配</option>
+                      <option>T1</option><option>T2</option><option>T3</option>
+                    </select>
+                  </div>
+                  <div class="field" id="issnField">
+                    <label for="issnInput">ISSN / eISSN</label>
+                    <input id="issnInput" type="text" placeholder="例如 1556-6013" />
+                  </div>
+                </div>
+                <div class="actions">
+                  <button type="button" class="button button--ghost" id="matchRanks">匹配已有分级</button>
+                  <span id="matchHint" class="field__hint" role="status">按已有论文的完整刊会名或 ISSN 匹配这五项分级。</span>
+                </div>
+                <div id="journalRanks" hidden>
+                  <div class="field-grid">
+                    <div class="field">
+                      <label for="cieSelect">CIE 期刊分级</label>
+                      <select id="cieSelect">
+                        <option value="N">未匹配</option>
+                        <option>T1</option><option>T2</option><option>T3</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="cieEdition">CIE 目录年份</label>
+                      <select id="cieEdition">
+                        <option value="">未指定</option>
+                        <option>2026</option><option>2022</option><option>2022/2026</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="casZone">中科院大类（2025）</label>
+                      <select id="casZone"></select>
+                      <input id="casCategory" aria-label="中科院大类名称" type="text" placeholder="大类名称" />
+                    </div>
+                    <div class="field">
+                      <label for="xrZone">新锐大类（2026）</label>
+                      <select id="xrZone"></select>
+                      <input id="xrCategory" aria-label="新锐大类名称" type="text" placeholder="大类名称" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="jcrSubjects">JCR 2026 发布版（2025 JIF）</label>
+                    <textarea id="jcrSubjects" rows="4" placeholder="Q1 COMPUTER SCIENCE, THEORY &amp; METHODS&#10;Q2 TELECOMMUNICATIONS"></textarea>
+                    <div class="field__hint">每行填写分区和学科名，用空格分隔。分区可填 Q1 至 Q4 或 N/A，未收录请留空。</div>
+                  </div>
                 </div>
               </div>
 
@@ -669,10 +724,28 @@
           sciZone: document.getElementById("sciZoneSelect"),
         };
 
+        const rankInputs = {
+          caai: document.getElementById("caaiSelect"),
+          cie: document.getElementById("cieSelect"),
+          cieEdition: document.getElementById("cieEdition"),
+          issn: document.getElementById("issnInput"),
+          casZone: document.getElementById("casZone"),
+          casCategory: document.getElementById("casCategory"),
+          xrZone: document.getElementById("xrZone"),
+          xrCategory: document.getElementById("xrCategory"),
+          subjects: document.getElementById("jcrSubjects"),
+        };
+        const matchHint = document.getElementById("matchHint");
+        const defaultHint = matchHint.textContent;
+        let hasMatchedRanks = false;
         let choiceId = 0;
         init();
 
         function init() {
+          for (const select of [rankInputs.casZone, rankInputs.xrZone]) {
+            select.add(new Option("未匹配", "NONE"));
+            for (let i = 1; i <= 4; i++) select.add(new Option(i + "区"));
+          }
           renderVenuePresetList();
           renderChoices(elements.fieldsChoices, window.LAB_PAPERS_DATA.ccfFields, "fields");
           renderDirections(window.LAB_PAPERS_DATA.directionTree);
@@ -762,14 +835,79 @@
           }
         }
 
+        function setRankValues(row = {}) {
+          hasMatchedRanks = Boolean(row.venue);
+          for (const [key, input] of Object.entries(rankInputs)) {
+            if (input.tagName === "SELECT") input.selectedIndex = 0;
+            else input.value = "";
+            if (row[key]) input.value = row[key];
+          }
+          rankInputs.subjects.value = Object.entries(row.jcrQuartiles || {})
+            .map(([category, grade]) => grade + " " + category).join("\n");
+          matchHint.textContent = defaultHint;
+        }
+
+        function matchRanks() {
+          const normalizeVenue = name => name.trim().toLowerCase().replace(/\s+\([a-z]+\)$/, "");
+          const venue = normalizeVenue(elements.venue.value);
+          const issn = rankInputs.issn.value.trim().toUpperCase();
+          const presets = window.LAB_PAPERS_DATA.rankingPresets.filter(row => row.type === elements.type.value);
+          const byName = presets.filter(row => normalizeVenue(row.venue) === venue);
+          const matches = issn ? presets.filter(row => row.issn === issn) : byName;
+          if (issn && byName.length && !byName.includes(matches[0])) {
+            matchHint.textContent = "刊名与已有记录的 ISSN 不符，请核对后再匹配。";
+            return;
+          }
+          if (matches.length !== 1) {
+            matchHint.textContent = matches.length ? "刊名对应多个刊号，请输入 ISSN 再匹配。" : "没有找到对应记录，请核对类型、名称或手动填写。";
+            return;
+          }
+          setRankValues(matches[0]);
+          matchHint.textContent = "已匹配 " + matches[0].venue + "，请核对分级。";
+          generateJson();
+        }
+
+        function collectRanks(isJournal) {
+          const ranks = { caai: rankInputs.caai.value, cie: "N", casZone: "NONE", xrZone: "NONE", jcrQuartiles: {} };
+          rankInputs.subjects.setCustomValidity("");
+          if (!isJournal) return ranks;
+          for (const key of ["cie", "casZone", "xrZone"]) ranks[key] = rankInputs[key].value;
+          if (rankInputs.issn.value.trim()) ranks.issn = rankInputs.issn.value.trim().toUpperCase();
+          if (ranks.cie !== "N" && rankInputs.cieEdition.value) ranks.cieEdition = rankInputs.cieEdition.value;
+          for (const prefix of ["cas", "xr"]) {
+            const category = rankInputs[prefix + "Category"].value.trim();
+            if (category && ranks[prefix + "Zone"] !== "NONE") ranks[prefix + "Category"] = category;
+          }
+          for (const line of rankInputs.subjects.value.split(/\r?\n/)) {
+            if (!line.trim()) continue;
+            const match = line.trim().match(/^(Q[1-4]|N\/A)\s+(.+)$/i);
+            if (!match || Object.prototype.hasOwnProperty.call(ranks.jcrQuartiles, match[2])) {
+              rankInputs.subjects.setCustomValidity("每行须填写分区和唯一学科名，例如 Q1 TELECOMMUNICATIONS");
+              break;
+            }
+            ranks.jcrQuartiles[match[2]] = match[1].toUpperCase();
+          }
+          return ranks;
+        }
+
         function bindEvents() {
+          document.getElementById("matchRanks").addEventListener("click", matchRanks);
+          elements.venue.addEventListener("input", () => {
+            if (hasMatchedRanks) setRankValues();
+          });
+          rankInputs.issn.addEventListener("input", () => {
+            if (hasMatchedRanks) setRankValues({ issn: rankInputs.issn.value });
+          });
           elements.directionSearch.addEventListener("input", filterDirections);
           elements.venuePreset.addEventListener("input", function () {
+            const previousVenue = elements.venue.value;
             applyVenuePreset();
+            if (previousVenue !== elements.venue.value && hasMatchedRanks) setRankValues();
             generateJson();
           });
 
           elements.type.addEventListener("change", function () {
+            setRankValues();
             syncJournalTagInputs();
             generateJson();
           });
@@ -789,10 +927,14 @@
           elements.form.addEventListener("input", generateJson);
           elements.form.addEventListener("change", generateJson);
 
-          elements.generateBtn.addEventListener("click", generateJson);
+          elements.generateBtn.addEventListener("click", function () {
+            generateJson();
+            rankInputs.subjects.reportValidity();
+          });
 
           elements.copyBtn.addEventListener("click", async function () {
             generateJson();
+            if (!rankInputs.subjects.reportValidity()) return;
             try {
               await navigator.clipboard.writeText(elements.jsonOutput.value);
               elements.copyBtn.textContent = "已复制";
@@ -809,6 +951,7 @@
             window.setTimeout(function () {
               elements.paperAlias.dataset.userEdited = "";
               filterDirections();
+              setRankValues();
               applyVenuePreset();
               syncJournalTagInputs();
               generateJson();
@@ -819,6 +962,8 @@
         function syncJournalTagInputs() {
           const isJournal = elements.type.value === "journal";
 
+          document.getElementById("journalRanks").hidden = !isJournal;
+          document.getElementById("issnField").hidden = !isJournal;
           elements.ncsCategory.disabled = !isJournal;
           elements.sciZone.disabled = !isJournal;
 
@@ -855,7 +1000,9 @@
             ? "已选方向 · " + paper.json.researchDirections.join("、")
             : "展开板块选择具体标签，可跨板块多选。";
           const id = paper.id;
-          const jsonText = JSON.stringify(paper.json, null, 2);
+          const jsonText = rankInputs.subjects.validity.valid
+            ? JSON.stringify(paper.json, null, 2)
+            : rankInputs.subjects.validationMessage;
 
           elements.recommendedId.textContent = id || "未生成";
           elements.jsonFileName.textContent = id ? "datas/" + id + ".json" : "datas/未生成.json";
@@ -885,6 +1032,7 @@
             accepted: elements.accepted.checked,
             ncsCategory: elements.type.value === "journal" ? elements.ncsCategory.value : "NONE",
             sciZone: elements.type.value === "journal" ? elements.sciZone.value : "NONE",
+            ...collectRanks(elements.type.value === "journal"),
             fields: uniqueValues(fields),
             researchDirections: uniqueValues(researchDirections),
             link: elements.link.value.trim(),

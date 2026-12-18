@@ -11,6 +11,11 @@
   "accepted": true,
   "ncsCategory": "NONE",
   "sciZone": "NONE",
+  "caai": "T1",
+  "cie": "N",
+  "casZone": "NONE",
+  "xrZone": "NONE",
+  "jcrQuartiles": {},
   "fields": [
     "计算机图形学与多媒体",
     "交叉/综合/新兴"

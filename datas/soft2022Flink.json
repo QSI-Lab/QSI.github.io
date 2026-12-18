@@ -11,6 +11,13 @@
   "accepted": true,
   "ncsCategory": "NONE",
   "sciZone": "NONE",
+  "caai": "T1",
+  "cie": "T1",
+  "casZone": "NONE",
+  "xrZone": "NONE",
+  "jcrQuartiles": {},
+  "cieEdition": "2022",
+  "issn": "1000-9825",
   "fields": [
     "计算机体系结构/并行与分布计算/存储系统",
     "软件工程/系统软件/程序设计语言"

@@ -33,7 +33,48 @@ KNOWN_SCI_ZONES = [
     "SCI1",
     "SCI2",
     "SCI3",
+    "SCI4",
 ]
+
+RANK_FIELDS = ("caai", "cie", "cieEdition", "issn", "casZone", "casCategory",
+               "xrZone", "xrCategory", "jcrQuartiles")
+
+
+def ranking_presets(papers: list[dict]) -> list[dict]:
+    """Offer only observed venue/ISSN combinations, keeping renamed journals distinct."""
+    presets = {}
+    for paper in papers:
+        if not (paper.get("issn") or paper.get("caai", "N") != "N" or paper.get("cie", "N") != "N"):
+            continue
+        key = (paper["type"], paper.get("issn") or paper["venue"])
+        if key not in presets:
+            presets[key] = {k: paper[k] for k in RANK_FIELDS if k in paper}
+            presets[key].update(type=paper["type"], venue=paper["venue"])
+    return sorted(presets.values(), key=lambda item: item["venue"].casefold())
+
+
+def validate_rankings(paper: dict, file_name: str) -> None:
+    for name in ("caai", "cie"):
+        if paper.get(name, "N") not in ("N", "T1", "T2", "T3"):
+            raise ValueError(f"{file_name} 的 {name} 等级无效")
+    for name in ("casZone", "xrZone"):
+        if paper.get(name, "NONE") not in ("NONE", "1区", "2区", "3区", "4区"):
+            raise ValueError(f"{file_name} 的 {name} 分区无效")
+    edition = paper.get("cieEdition")
+    if edition and (edition not in ("2022", "2026", "2022/2026") or paper.get("cie", "N") == "N"):
+        raise ValueError(f"{file_name} 的 CIE 版本与等级不匹配")
+    quartiles = paper.get("jcrQuartiles", {})
+    if not isinstance(quartiles, dict) or any(
+        not category.strip() or grade not in ("Q1", "Q2", "Q3", "Q4", "N/A")
+        for category, grade in quartiles.items()
+    ):
+        raise ValueError(f"{file_name} 的 JCR 学科或分区无效")
+    if paper["type"] == "conference" and (
+        paper.get("cie", "N") != "N" or quartiles or paper.get("issn")
+        or paper.get("casZone", "NONE") != "NONE" or paper.get("xrZone", "NONE") != "NONE"
+        or paper.get("casCategory") or paper.get("xrCategory")
+    ):
+        raise ValueError(f"{file_name} 为会议论文，不能填写期刊专属分级")
 
 
 def parse_args() -> argparse.Namespace:
@@ -128,6 +169,7 @@ def validate_paper(paper: dict, file_name: str) -> None:
         if field_name not in paper:
             raise ValueError(f"{file_name} is missing required field: {field_name}")
 
+    validate_rankings(paper, file_name)
     fields = paper.get("fields", [])
     if not isinstance(fields, list):
         raise ValueError(f"{file_name} 的 fields 必须是研究领域数组")
@@ -205,7 +247,11 @@ def main() -> None:
 
     # The entry form also needs topics for which no paper has been published yet.
     if js_output == DIRECTIONS_FILE.with_name("papers-data.js"):
-        catalog = {"ccfFields": KNOWN_CCF_FIELDS, "directionTree": direction_tree}
+        catalog = {
+            "ccfFields": KNOWN_CCF_FIELDS,
+            "directionTree": direction_tree,
+            "rankingPresets": ranking_presets(bundle["papers"]),
+        }
         js_output.with_name("data.js").write_text(
             f"window.LAB_PAPERS_DATA = {json.dumps(catalog, ensure_ascii=False, indent=2)};\n",
             encoding="utf-8",

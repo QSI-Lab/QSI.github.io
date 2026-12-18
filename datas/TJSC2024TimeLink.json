@@ -11,6 +11,19 @@
   "accepted": true,
   "ncsCategory": "NONE",
   "sciZone": "SCI2",
+  "caai": "N",
+  "cie": "T3",
+  "casZone": "4区",
+  "xrZone": "3区",
+  "jcrQuartiles": {
+    "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "Q2",
+    "COMPUTER SCIENCE, THEORY & METHODS": "Q2",
+    "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q2"
+  },
+  "cieEdition": "2022",
+  "issn": "0920-8542",
+  "casCategory": "计算机科学",
+  "xrCategory": "计算机科学",
   "fields": [
     "计算机体系结构/并行与分布计算/存储系统"
   ],

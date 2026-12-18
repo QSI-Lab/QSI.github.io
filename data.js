@@ -512,5 +512,518 @@ window.LAB_PAPERS_DATA = {
         }
       ]
     }
+  ],
+  "rankingPresets": [
+    {
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
+      "type": "conference",
+      "venue": "AAAI"
+    },
+    {
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
+      "type": "conference",
+      "venue": "ACL"
+    },
+    {
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
+      "type": "conference",
+      "venue": "ACM Multimedia (MM)"
+    },
+    {
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
+      "type": "conference",
+      "venue": "ACM WWW"
+    },
+    {
+      "caai": "N",
+      "cie": "T2",
+      "cieEdition": "2026",
+      "issn": "1000-3290",
+      "casZone": "3区",
+      "casCategory": "物理与天体物理",
+      "xrZone": "3区",
+      "xrCategory": "物理与天体物理",
+      "jcrQuartiles": {
+        "PHYSICS, MULTIDISCIPLINARY": "Q3"
+      },
+      "type": "journal",
+      "venue": "ACTA PHYSICA SINICA"
+    },
+    {
+      "caai": "N",
+      "cie": "N",
+      "issn": "1000-3304",
+      "casZone": "2区",
+      "casCategory": "化学",
+      "xrZone": "2区",
+      "xrCategory": "化学",
+      "jcrQuartiles": {
+        "POLYMER SCIENCE": "Q4"
+      },
+      "type": "journal",
+      "venue": "ACTA POLYMERICA SINICA"
+    },
+    {
+      "caai": "T2",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
+      "type": "conference",
+      "venue": "BIBM"
+    },
+    {
+      "caai": "N",
+      "cie": "N",
+      "issn": "2399-3650",
+      "casZone": "1区",
+      "casCategory": "物理与天体物理",
+      "xrZone": "1区",
+      "xrCategory": "物理与天体物理",
+      "jcrQuartiles": {
+        "PHYSICS, MULTIDISCIPLINARY": "Q1"
+      },
+      "type": "journal",
+      "venue": "Communications Physics"
+    },
+    {
+      "caai": "N",
+      "cie": "T2",
+      "cieEdition": "2022/2026",
+      "issn": "1389-1286",
+      "casZone": "3区",
+      "casCategory": "计算机科学",
+      "xrZone": "3区",
+      "xrCategory": "计算机科学",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "Q2",
+        "COMPUTER SCIENCE, INFORMATION SYSTEMS": "Q2",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q2",
+        "TELECOMMUNICATIONS": "Q2"
+      },
+      "type": "journal",
+      "venue": "Computer Networks"
+    },
+    {
+      "caai": "N",
+      "cie": "T2",
+      "cieEdition": "2026",
+      "issn": "0167-4048",
+      "casZone": "2区",
+      "casCategory": "计算机科学",
+      "xrZone": "2区",
+      "xrCategory": "计算机科学",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, INFORMATION SYSTEMS": "Q1"
+      },
+      "type": "journal",
+      "venue": "Computers & Security"
+    },
+    {
+      "caai": "T2",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
+      "type": "conference",
+      "venue": "DASFAA"
+    },
+    {
+      "caai": "N",
+      "cie": "T2",
+      "cieEdition": "2022",
+      "issn": "1382-3256",
+      "casZone": "2区",
+      "casCategory": "计算机科学",
+      "xrZone": "3区",
+      "xrCategory": "计算机科学",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, SOFTWARE ENGINEERING": "Q2"
+      },
+      "type": "journal",
+      "venue": "Empirical Software Engineering"
+    },
+    {
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
+      "type": "conference",
+      "venue": "ICLR"
+    },
+    {
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
+      "type": "conference",
+      "venue": "ICML"
+    },
+    {
+      "caai": "N",
+      "cie": "T1",
+      "cieEdition": "2026",
+      "issn": "0733-8716",
+      "casZone": "1区",
+      "casCategory": "计算机科学",
+      "xrZone": "1区",
+      "xrCategory": "计算机科学",
+      "jcrQuartiles": {
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q1",
+        "TELECOMMUNICATIONS": "Q1"
+      },
+      "type": "journal",
+      "venue": "IEEE Journal on Selected Areas in Communications (JSAC)"
+    },
+    {
+      "caai": "N",
+      "cie": "T1",
+      "cieEdition": "2022",
+      "issn": "1045-9219",
+      "casZone": "2区",
+      "casCategory": "计算机科学",
+      "xrZone": "2区",
+      "xrCategory": "计算机科学",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, THEORY & METHODS": "Q1",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q1"
+      },
+      "type": "journal",
+      "venue": "IEEE TPDS"
+    },
+    {
+      "caai": "N",
+      "cie": "T1",
+      "cieEdition": "2026",
+      "issn": "0278-0070",
+      "casZone": "3区",
+      "casCategory": "计算机科学",
+      "xrZone": "3区",
+      "xrCategory": "计算机科学",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "Q2",
+        "COMPUTER SCIENCE, INTERDISCIPLINARY APPLICATIONS": "Q2",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q2"
+      },
+      "type": "journal",
+      "venue": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems (TCAD)"
+    },
+    {
+      "caai": "T2",
+      "cie": "T1",
+      "cieEdition": "2026",
+      "issn": "1545-5971",
+      "casZone": "2区",
+      "casCategory": "计算机科学",
+      "xrZone": "2区",
+      "xrCategory": "计算机科学",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "Q1",
+        "COMPUTER SCIENCE, INFORMATION SYSTEMS": "Q1",
+        "COMPUTER SCIENCE, SOFTWARE ENGINEERING": "Q1"
+      },
+      "type": "journal",
+      "venue": "IEEE Transactions on Dependable and Secure Computing (TDSC)"
+    },
+    {
+      "caai": "T1",
+      "cie": "T1",
+      "cieEdition": "2026",
+      "issn": "1556-6013",
+      "casZone": "1区",
+      "casCategory": "计算机科学",
+      "xrZone": "1区",
+      "xrCategory": "计算机科学",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, THEORY & METHODS": "Q1",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q1"
+      },
+      "type": "journal",
+      "venue": "IEEE Transactions on Information Forensics and Security (TIFS)"
+    },
+    {
+      "caai": "N",
+      "cie": "T1",
+      "cieEdition": "2026",
+      "issn": "1536-1233",
+      "casZone": "1区",
+      "casCategory": "计算机科学",
+      "xrZone": "2区",
+      "xrCategory": "计算机科学",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, INFORMATION SYSTEMS": "Q1",
+        "TELECOMMUNICATIONS": "Q1"
+      },
+      "type": "journal",
+      "venue": "IEEE Transactions on Mobile Computing (TMC)"
+    },
+    {
+      "caai": "N",
+      "cie": "T1",
+      "cieEdition": "2022",
+      "issn": "0098-5589",
+      "casZone": "1区",
+      "casCategory": "计算机科学",
+      "xrZone": "2区",
+      "xrCategory": "计算机科学",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, SOFTWARE ENGINEERING": "Q1",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q1"
+      },
+      "type": "journal",
+      "venue": "IEEE Transactions on Software Engineering"
+    },
+    {
+      "caai": "N",
+      "cie": "N",
+      "issn": "1063-6692",
+      "casZone": "3区",
+      "casCategory": "计算机科学",
+      "xrZone": "3区",
+      "xrCategory": "计算机科学",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "Q1",
+        "COMPUTER SCIENCE, THEORY & METHODS": "Q1",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q1",
+        "TELECOMMUNICATIONS": "Q2"
+      },
+      "type": "journal",
+      "venue": "IEEE/ACM Transactions on Networking (TON)"
+    },
+    {
+      "caai": "N",
+      "cie": "N",
+      "issn": "2998-4157",
+      "casZone": "NONE",
+      "xrZone": "3区",
+      "xrCategory": "计算机科学",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "N/A",
+        "COMPUTER SCIENCE, THEORY & METHODS": "N/A",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "N/A",
+        "TELECOMMUNICATIONS": "N/A"
+      },
+      "type": "journal",
+      "venue": "IEEE/ACM Transactions on Networking (ToN)"
+    },
+    {
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
+      "type": "conference",
+      "venue": "IJCAI"
+    },
+    {
+      "caai": "N",
+      "cie": "T2",
+      "cieEdition": "2026",
+      "issn": "0020-0255",
+      "casZone": "2区",
+      "casCategory": "计算机科学",
+      "xrZone": "1区",
+      "xrCategory": "计算机科学",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, INFORMATION SYSTEMS": "Q1"
+      },
+      "type": "journal",
+      "venue": "Information Sciences (INS)"
+    },
+    {
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
+      "type": "conference",
+      "venue": "KDD"
+    },
+    {
+      "caai": "N",
+      "cie": "N",
+      "issn": "0743-7463",
+      "casZone": "2区",
+      "casCategory": "化学",
+      "xrZone": "2区",
+      "xrCategory": "化学",
+      "jcrQuartiles": {
+        "CHEMISTRY, MULTIDISCIPLINARY": "Q2",
+        "CHEMISTRY, PHYSICAL": "Q2",
+        "MATERIALS SCIENCE, MULTIDISCIPLINARY": "Q2"
+      },
+      "type": "journal",
+      "venue": "Langmuir"
+    },
+    {
+      "caai": "T2",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
+      "type": "conference",
+      "venue": "MICCAI"
+    },
+    {
+      "caai": "N",
+      "cie": "N",
+      "issn": "0028-0836",
+      "casZone": "1区",
+      "casCategory": "综合性期刊",
+      "xrZone": "1区",
+      "xrCategory": "综合性期刊",
+      "jcrQuartiles": {
+        "MULTIDISCIPLINARY SCIENCES": "Q1"
+      },
+      "type": "journal",
+      "venue": "Nature"
+    },
+    {
+      "caai": "T1",
+      "cie": "N",
+      "issn": "2041-1723",
+      "casZone": "1区",
+      "casCategory": "综合性期刊",
+      "xrZone": "1区",
+      "xrCategory": "综合性期刊",
+      "jcrQuartiles": {
+        "MULTIDISCIPLINARY SCIENCES": "Q1"
+      },
+      "type": "journal",
+      "venue": "Nature Communications"
+    },
+    {
+      "caai": "N",
+      "cie": "N",
+      "issn": "1745-2473",
+      "casZone": "1区",
+      "casCategory": "物理与天体物理",
+      "xrZone": "1区",
+      "xrCategory": "物理与天体物理",
+      "jcrQuartiles": {
+        "PHYSICS, MULTIDISCIPLINARY": "Q1"
+      },
+      "type": "journal",
+      "venue": "Nature Physics"
+    },
+    {
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
+      "type": "conference",
+      "venue": "NeurIPS"
+    },
+    {
+      "caai": "N",
+      "cie": "N",
+      "issn": "2056-6387",
+      "casZone": "1区",
+      "casCategory": "物理与天体物理",
+      "xrZone": "1区",
+      "xrCategory": "物理与天体物理",
+      "jcrQuartiles": {
+        "PHYSICS, APPLIED": "Q1",
+        "PHYSICS, ATOMIC, MOLECULAR & CHEMICAL": "Q1",
+        "PHYSICS, CONDENSED MATTER": "Q1",
+        "QUANTUM SCIENCE & TECHNOLOGY": "Q1"
+      },
+      "type": "journal",
+      "venue": "npj Quantum Information"
+    },
+    {
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
+      "type": "conference",
+      "venue": "SIGKDD"
+    },
+    {
+      "caai": "T3",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
+      "type": "conference",
+      "venue": "SMC"
+    },
+    {
+      "caai": "T2",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
+      "type": "conference",
+      "venue": "The IEEE International Conference on Multimedia & Expo 2026"
+    },
+    {
+      "caai": "N",
+      "cie": "T3",
+      "cieEdition": "2022",
+      "issn": "0920-8542",
+      "casZone": "4区",
+      "casCategory": "计算机科学",
+      "xrZone": "3区",
+      "xrCategory": "计算机科学",
+      "jcrQuartiles": {
+        "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE": "Q2",
+        "COMPUTER SCIENCE, THEORY & METHODS": "Q2",
+        "ENGINEERING, ELECTRICAL & ELECTRONIC": "Q2"
+      },
+      "type": "journal",
+      "venue": "The Journal of Supercomputing"
+    },
+    {
+      "caai": "T1",
+      "cie": "N",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
+      "type": "conference",
+      "venue": "WWW"
+    },
+    {
+      "caai": "N",
+      "cie": "T2",
+      "cieEdition": "2026",
+      "issn": "2096-109X",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
+      "type": "journal",
+      "venue": "网络与信息安全学报"
+    },
+    {
+      "caai": "T1",
+      "cie": "T1",
+      "cieEdition": "2022",
+      "issn": "1000-9825",
+      "casZone": "NONE",
+      "xrZone": "NONE",
+      "jcrQuartiles": {},
+      "type": "journal",
+      "venue": "软件学报"
+    }
   ]
 };

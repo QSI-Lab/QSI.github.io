@@ -27,7 +27,23 @@
 python scripts/build_papers_bundle.py
 ```
 
-默认构建会更新两个文件。首页从 `papers-data.js` 读取论文和有成果的研究方向，录入表单从 `data.js` 读取完整方向树和 CCF 领域。两个页面均可在项目目录中直接打开。
+默认构建会更新两个文件。首页从 `papers-data.js` 读取论文和有成果的研究方向，录入表单从 `data.js` 读取完整方向树、CCF 领域和已有刊会的分级。两个页面均可在项目目录中直接打开。
+
+### 录入刊会分级
+
+先选择论文类型，填写会议或期刊名称，再点击「匹配已有分级」。生成器会从已收录论文中查找下表五项分级，可手动核对和修改。同名期刊有多个刊号时，请填写论文对应的 ISSN 或 eISSN。首次收录的刊会请查阅 [分级目录](Publication-Rankings/) 和 [期刊分区表](Publication-Rankings/Journal-Quartiles/)。
+
+| 分级 | 本次匹配依据 | JSON 字段 |
+| --- | --- | --- |
+| CAAI | 2026 年公示稿，覆盖会议和期刊。未将主会等级沿用到 Findings、短文、演示或研讨会 | `caai` 存 T1、T2、T3 或 N |
+| CIE | 电子科学与技术、信息与通信工程、综合用 2026 年版，计算机技术用 2022 年版 | `cie` 存 T1、T2、T3 或 N，`cieEdition` 记录 2022、2026 或 2022/2026 |
+| 中科院 | 2025 年升级版大类分区 | `casCategory` 存大类名，`casZone` 存 1区 至 4区 或 NONE |
+| 新锐 | 2026 年大类分区 | `xrCategory` 存大类名，`xrZone` 存 1区 至 4区 或 NONE |
+| JCR | 2026 年发布的 2025 JIF 学科分区 | `jcrQuartiles` 按学科存 Q1 至 Q4，已有学科但暂无分区时存 N/A |
+
+各年份论文统一按表中版本匹配。未匹配或不适用时，使用下方示例中的空值（CAAI 未匹配填 `"N"`），首页隐藏相应标签。期刊用 `issn` 保存匹配所用的刊号。原有 `sciZone` 独立保留，不参与其他分区的计算。
+
+JCR 在生成器中每行填一个分区和学科，如 `Q2 TELECOMMUNICATIONS`。可参考 [FOSS 的完整记录](datas/TON2024FOSS.json)。这篇论文在不同学科分别为 Q1 和 Q2，两个筛选项都能找到它，每项内只计一次。
 
 ### 维护研究方向树
 
@@ -94,6 +110,11 @@ IJCAI2026QAgent.png
   "accepted": true,
   "ncsCategory": "NONE",
   "sciZone": "NONE",
+  "caai": "T1",
+  "cie": "N",
+  "casZone": "NONE",
+  "xrZone": "NONE",
+  "jcrQuartiles": {},
   "fields": [
     "人工智能",
     "交叉/综合/新兴"
@@ -121,7 +142,7 @@ IJCAI2026QAgent.png
 - `type`: `conference` 或 `journal`
 - `accepted`: `true` 或 `false`
 - `ncsCategory`: `NCS` / `NCS_SUB` / `NONE`
-- `sciZone`: `SCI1` / `SCI2` / `SCI3` / `NONE`
+- `sciZone` 为原始标注，可填 `SCI1` / `SCI2` / `SCI3` / `SCI4` / `NONE`
 - `fields` 为研究领域数组，可多选。请使用 CCF 2026 第七版的 10 个领域全称，见 [KNOWN_CCF_FIELDS](scripts/build_papers_bundle.py)。构建时会拒绝简称和自定义领域。
 - `researchDirections` 为细分研究方向数组，可多选。例如医学图像分割论文可以在 `fields` 选择“计算机图形学与多媒体”和“人工智能”，在 `researchDirections` 填写“医学图像分割”。
 - `link`: 原文链接、会议主页、期刊主页等

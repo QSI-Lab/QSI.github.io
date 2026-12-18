@@ -11,6 +11,18 @@
   "accepted": true,
   "ncsCategory": "NONE",
   "sciZone": "SCI2",
+  "caai": "N",
+  "cie": "N",
+  "casZone": "2区",
+  "xrZone": "2区",
+  "jcrQuartiles": {
+    "CHEMISTRY, MULTIDISCIPLINARY": "Q2",
+    "CHEMISTRY, PHYSICAL": "Q2",
+    "MATERIALS SCIENCE, MULTIDISCIPLINARY": "Q2"
+  },
+  "issn": "0743-7463",
+  "casCategory": "化学",
+  "xrCategory": "化学",
   "fields": [
     "交叉/综合/新兴"
   ],
